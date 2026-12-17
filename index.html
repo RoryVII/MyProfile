@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramzi Azar — Cybersecurity, AI Privacy &amp; Ethical Hacking</title>
+  <meta name="description" content="Executive Portfolio &amp; Interactive Cyber Range / AI Privacy Governance Lab of Ramzi Azar — ISC2-CC &amp; TryHackMe Jr Penetration Tester." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Newsreader (500, 600, 700 + Italic), Plus Jakarta Sans (400-700), JetBrains Mono (400-600) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Times New Roman', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       EDITORIAL ARCHIVAL LIGHT MODE (DEFAULT) & MIDNIGHT OBSIDIAN DARK MODE
+       Instant (<1ms) CSS Custom Property Repaint via html[data-mode]
+       ===================================================================== */
+    html[data-mode="light"] {
+      --bg-primary: #F7F4EE;
+      --bg-elevated: #FFFFFF;
+      --bg-secondary: #EFECE4;
+      --border-hairline: #DDD6C7;
+      --border-strong: #BFB5A0;
+      --text-primary: #15171A;
+      --text-secondary: #373A40;
+      --text-muted: #575B62;
+      --gold: #9E6B10;
+      --gold-bright: #B57B14;
+      --gold-soft: rgba(158, 107, 16, 0.11);
+      --gold-border: rgba(158, 107, 16, 0.34);
+      --teal: #0F766E;
+      --teal-soft: rgba(15, 118, 110, 0.11);
+      --teal-border: rgba(15, 118, 110, 0.32);
+      --crimson: #BE123C;
+      --crimson-soft: rgba(190, 18, 60, 0.10);
+      --crimson-border: rgba(190, 18, 60, 0.32);
+      --cobalt: #1D4ED8;
+      --cobalt-soft: rgba(29, 78, 216, 0.10);
+      --cobalt-border: rgba(29, 78, 216, 0.30);
+      --grid-dot: rgba(21, 23, 26, 0.065);
+      --card-shadow: 0 10px 28px -14px rgba(21, 23, 26, 0.09);
+      --btn-gold-fg: #FFFFFF;
+    }
+
+    html[data-mode="dark"] {
+      --bg-primary: #0B0D10;
+      --bg-elevated: #12161C;
+      --bg-secondary: #191E26;
+      --border-hairline: #252C37;
+      --border-strong: #3A4454;
+      --text-primary: #F3F1EC;
+      --text-secondary: #CBD2DC;
+      --text-muted: #949CA8;
+      --gold: #E5A93C;
+      --gold-bright: #F0B84D;
+      --gold-soft: rgba(229, 169, 60, 0.14);
+      --gold-border: rgba(229, 169, 60, 0.38);
+      --teal: #2DD4BF;
+      --teal-soft: rgba(45, 212, 191, 0.13);
+      --teal-border: rgba(45, 212, 191, 0.35);
+      --crimson: #FB7185;
+      --crimson-soft: rgba(251, 113, 133, 0.14);
+      --crimson-border: rgba(251, 113, 133, 0.38);
+      --cobalt: #60A5FA;
+      --cobalt-soft: rgba(96, 165, 250, 0.14);
+      --cobalt-border: rgba(96, 165, 250, 0.36);
+      --grid-dot: rgba(243, 241, 236, 0.055);
+      --card-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.6);
+      --btn-gold-fg: #0B0D10;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       ANTI-CLIPPING EDITORIAL SERIF RULE (g, y, p, q, j DESCENDERS SAFE)
+       ===================================================================== */
+    h1, h2, h3, h4, .editorial-title {
+      font-family: 'Newsreader', 'Times New Roman', Georgia, serif;
+      line-height: 1.28 !important;
+      padding-bottom: 0.08em;
+      overflow: visible !important;
+      letter-spacing: -0.012em;
+    }
+
+    /* Architectural Surfaces & 1px Hairline Borders */
+    .arch-border {
+      border-color: var(--border-hairline);
+    }
+    .arch-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .arch-card-hover:hover {
+      border-color: var(--border-strong);
+    }
+    .arch-surface {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-hairline);
+      transition: border-color 0.18s ease;
+    }
+
+    /* Subtle Monograph Dot Grid */
+    .monograph-grid {
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Primary Gold CTA Button */
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--btn-gold-fg);
+    }
+    .btn-gold:hover {
+      opacity: 0.93;
+    }
+
+    /* Animated Packet Stream for SpecterGrid */
+    @keyframes packetFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    .packet-stream {
+      stroke-dasharray: 6 8;
+      animation: packetFlow 1.05s linear infinite;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    /* Print Stylesheet for Executive CV Summary PDF Export */
+    @media print {
+      header, #cli-modal, #recruiter-drawer, #toast-container, .no-print {
+        display: none !important;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        font-size: 10.5pt;
+      }
+      .arch-card, .arch-surface {
+        background: #FFFFFF !important;
+        border: 1px solid #CCCCCC !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      h1, h2, h3 {
+        color: #111111 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/20">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY TOP HEADER BAR                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[var(--bg-primary)]/90 border-b arch-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+
+      <!-- Left Brand: Clean Monogram + Ramzi Azar + New Subtitle -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 rounded-lg arch-card flex items-center justify-center font-serif font-bold text-base tracking-tight text-[var(--gold)] group-hover:border-[var(--gold)] transition-colors" style="padding-bottom:0">
+          RA
+        </div>
+        <div>
+          <div class="font-serif font-bold text-lg text-[var(--text-primary)]" style="padding-bottom:0;line-height:1.18 !important">Ramzi Azar</div>
+          <div class="font-mono text-[10.5px] text-[var(--text-muted)]">Cybersecurity · AI Privacy &amp; Ethical Hacking</div>
+        </div>
+      </a>
+
+      <!-- Center Navigation -->
+      <nav class="hidden xl:flex items-center gap-5 text-xs font-medium tracking-wide text-[var(--text-secondary)]">
+        <a href="#ai-adversarial" class="hover:text-[var(--gold)] transition-colors">AI &amp; Adversarial</a>
+        <a href="#cyber-range" class="hover:text-[var(--gold)] transition-colors">Cyber Range &amp; Tools</a>
+        <a href="#experience" class="hover:text-[var(--gold)] transition-colors">Experience</a>
+        <a href="#skills-certs" class="hover:text-[var(--gold)] transition-colors">Skills &amp; Certs</a>
+        <a href="#volunteering" class="hover:text-[var(--gold)] transition-colors">Volunteering</a>
+        <a href="#contact" class="hover:text-[var(--gold)] transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Telemetry & Controls: Amman Clock, Relocation Badge, Cmd+K, Recruiter Brief, Instant Theme Switch -->
+      <div class="flex items-center gap-2">
+        <div id="amman-clock" class="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg arch-surface font-mono text-[11px] text-[var(--text-secondary)]">
+          Amman · --:--:-- UTC+3
+        </div>
+
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--teal-soft)] border border-[var(--teal-border)] font-mono text-[10.5px] font-semibold text-[var(--teal)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--teal)]"></span>
+          Open to Relocation
+        </span>
+
+        <!-- Cmd+K Terminal Trigger -->
+        <button onclick="openCLI()" title="Open Security Terminal (Ctrl+K / Cmd+K)" class="px-2.5 py-1.5 rounded-lg arch-surface hover:border-[var(--gold)] font-mono text-xs flex items-center gap-1.5 transition-colors">
+          <span class="text-[var(--crimson)] font-bold">&gt;_</span>
+          <span class="hidden sm:inline">⌘K</span>
+        </button>
+
+        <!-- Recruiter Brief Drawer Button -->
+        <button onclick="toggleRecruiterDrawer(true)" class="px-3 py-1.5 rounded-lg btn-gold font-semibold text-xs tracking-wide transition-all flex items-center gap-1.5 shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Recruiter Brief</span>
+        </button>
+
+        <!-- Instant <1ms Light/Dark Toggle -->
+        <button onclick="toggleMode()" id="mode-toggle-btn" aria-label="Toggle Light and Dark Mode" class="px-3 py-1.5 rounded-lg arch-card hover:border-[var(--gold)] text-xs font-semibold flex items-center gap-1.5">
+          <span id="mode-toggle-icon">🌙</span>
+          <span id="mode-toggle-label" class="hidden sm:inline">Dark Mode</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileNav()" aria-label="Open Navigation Menu" class="xl:hidden p-2 rounded-lg arch-card">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="hidden xl:hidden border-t arch-border bg-[var(--bg-elevated)] px-4 py-3">
+      <div class="flex items-center justify-between pb-2 mb-2 border-b arch-border font-mono text-[11px] text-[var(--text-muted)]">
+        <span id="amman-clock-mobile">Amman · UTC+3</span>
+        <span class="text-[var(--teal)] font-semibold">Open to Relocation</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-xs font-medium">
+        <a onclick="toggleMobileNav()" href="#ai-adversarial" class="p-2 rounded-lg hover:bg-[var(--bg-secondary)]">AI &amp; Adversarial Focus</a>
+        <a onclick="toggleMobileNav()" href="#cyber-range" class="p-2 rounded-lg hover:bg-[var(--bg-secondary)] text-[var(--gold)] font-semibold">Cyber Range &amp; Suite</a>
+        <a onclick="toggleMobileNav()" href="#experience" class="p-2 rounded-lg hover:bg-[var(--bg-secondary)]">Experience &amp; PSUT</a>
+        <a onclick="toggleMobileNav()" href="#skills-certs" class="p-2 rounded-lg hover:bg-[var(--bg-secondary)]">Skills &amp; Credly Vault</a>
+        <a onclick="toggleMobileNav()" href="#volunteering" class="p-2 rounded-lg hover:bg-[var(--bg-secondary)]">Volunteering &amp; MUN</a>
+        <a onclick="toggleMobileNav()" href="#contact" class="p-2 rounded-lg hover:bg-[var(--bg-secondary)]">Tailored Inquiry</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION — BOLD ALL-GOLD HEADLINE + DUAL CAREER TRACK SPOTLIGHTS  -->
+  <!-- ===================================================================== -->
+  <section id="top" class="relative border-b arch-border monograph-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- LEFT COLUMN (7 Cols): Eyebrow, Exact Bold Gold H1, Lead Narrative, Quick Links -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Required Eyebrow Tag -->
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full arch-card font-mono text-[11px] tracking-wider uppercase text-[var(--text-secondary)]">
+            <span class="w-2 h-2 rounded-full bg-[var(--crimson)]"></span>
+            <span>ISC2-CC · TRYHACKME JR PENETRATION TESTER · B.SC. CYBERSECURITY (PSUT)</span>
+          </div>
+
+          <!-- EXACT ALL-GOLD BOLD SERIF H1 (ZERO CLIPPING) -->
+          <h1 class="editorial-title font-bold text-4xl sm:text-5xl lg:text-[3.45rem]" style="font-weight: 700; color: var(--gold);">
+            Bridging Data Privacy with Governance &amp; Security
+          </h1>
+
+          <!-- Rich Lead Narrative -->
+          <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+            <strong class="text-[var(--text-primary)] font-semibold">Princess Sumaya University for Technology (PSUT)</strong> Cybersecurity graduate <span class="font-mono text-xs text-[var(--text-muted)]">(B.Sc., Very Good, Jan 2026)</span> uniting enterprise <strong class="text-[var(--text-primary)] font-semibold">Data Privacy &amp; AI Governance</strong> consulting (<strong class="text-[var(--text-primary)]">EU GDPR, Saudi PDPL, AI/LLM DPIAs, Informatica</strong> at <strong class="text-[var(--text-primary)]">Devoteam</strong>) with hands-on <strong class="text-[var(--text-primary)] font-semibold">Ethical Hacking, Offensive Attack Simulation &amp; Cyber Incident Response</strong> (<strong class="text-[var(--text-primary)]">TryHackMe Jr Penetration Tester</strong>, pursuing <strong class="text-[var(--text-primary)]">CEH &amp; PT1</strong>, creator of the 8-lab <strong class="text-[var(--text-primary)]">SpecterGrid</strong> cyber range, and <strong class="text-[var(--text-primary)]">Central Bank of Jordan</strong> incident triage).
+          </p>
+
+          <!-- Primary CTA Row -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#cyber-range" class="px-5 py-3 rounded-xl btn-gold font-semibold text-sm transition-all flex items-center gap-2 shadow-sm">
+              <span>Launch Cyber Range &amp; AI Privacy Lab</span>
+              <span>↓</span>
+            </a>
+
+            <button onclick="toggleRecruiterDrawer(true)" class="px-5 py-3 rounded-xl arch-card arch-card-hover font-semibold text-sm text-[var(--text-primary)] transition-all flex items-center gap-2">
+              <span>60-Sec Recruiter Brief</span>
+              <span class="font-mono text-[11px] text-[var(--gold)]">[PDF Ready]</span>
+            </button>
+
+            <a href="#contact" class="px-4 py-3 rounded-xl arch-surface hover:border-[var(--gold)] font-semibold text-sm text-[var(--text-primary)] transition-all">
+              Tailored Inquiry →
+            </a>
+          </div>
+
+          <!-- Verified Profiles & Direct Copy Email Pill -->
+          <div class="pt-5 border-t arch-border">
+            <div class="font-mono text-[10.5px] uppercase tracking-wider text-[var(--text-muted)] mb-2.5">
+              Verified Profiles &amp; Direct Dispatch · Amman, Jordan (Open to Relocation)
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="https://www.linkedin.com/in/ramziiazar/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg arch-card arch-card-hover text-xs font-medium flex items-center gap-2 group">
+                <svg class="w-4 h-4 text-[var(--cobalt)]" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                <span>LinkedIn</span>
+                <span class="text-[var(--text-muted)] group-hover:translate-x-0.5 transition-transform">↗</span>
+              </a>
+
+              <a href="https://github.com/RoryVII/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg arch-card arch-card-hover text-xs font-medium flex items-center gap-2 group">
+                <svg class="w-4 h-4 text-[var(--text-primary)]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                <span>GitHub</span>
+                <span class="text-[var(--text-muted)] group-hover:translate-x-0.5 transition-transform">↗</span>
+              </a>
+
+              <a href="https://www.credly.com/users/ramzi-azar/badges/credly" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg arch-card arch-card-hover text-xs font-medium flex items-center gap-2 group">
+                <svg class="w-4 h-4 text-[var(--gold)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                <span>Credly Badges</span>
+                <span class="text-[var(--text-muted)] group-hover:translate-x-0.5 transition-transform">↗</span>
+              </a>
+
+              <button onclick="copyToClipboard('ramzi.azar3@gmail.com', 'Email address')" class="px-3.5 py-2 rounded-lg arch-surface hover:border-[var(--gold)] text-xs font-mono flex items-center gap-2 transition-colors">
+                <span class="text-[var(--teal)]">✉</span>
+                <span>ramzi.azar3@gmail.com</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border arch-border text-[var(--text-muted)]">Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (5 Cols): TWO EXECUTIVE CAREER TRACK SPOTLIGHT CARDS -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center justify-between px-1">
+            <span class="font-mono text-[10.5px] uppercase tracking-widest text-[var(--gold)] font-bold">DUAL EXECUTIVE CAREER TRACKS</span>
+            <span class="font-mono text-[10.5px] text-[var(--text-muted)]">Governance + Adversarial Validation</span>
+          </div>
+
+          <!-- Track 01 Spotlight Card -->
+          <div class="arch-card arch-card-hover rounded-2xl p-5 sm:p-6 border-l-4 border-l-[var(--gold)]">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded font-mono text-[10.5px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)]">
+                TRACK 01 · PRIVACY, AI &amp; GRC
+              </span>
+              <span class="font-mono text-[10.5px] text-[var(--text-muted)]">CIPP/E Pipeline</span>
+            </div>
+            <h2 class="editorial-title font-bold text-xl text-[var(--text-primary)]">
+              Data Privacy, AI Governance &amp; GRC Consulting
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1.5 leading-relaxed">
+              EU GDPR &amp; Saudi PDPL (SDAIA) regulatory gap analyses, <strong class="text-[var(--text-primary)]">AI &amp; LLM Data Protection Impact Assessments (DPIAs)</strong>, <strong class="text-[var(--text-primary)]">Informatica</strong> sensitive-data discovery &amp; governance, ISO/IEC 27001 controls, and executive risk roadmaps.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3.5 font-mono text-[10.5px]">
+              <span class="px-2 py-0.5 rounded arch-surface">EU GDPR &amp; PDPL</span>
+              <span class="px-2 py-0.5 rounded arch-surface">AI / Art. 22 DPIAs</span>
+              <span class="px-2 py-0.5 rounded arch-surface">Informatica</span>
+              <span class="px-2 py-0.5 rounded arch-surface">ISO 27001</span>
+            </div>
+          </div>
+
+          <!-- Track 02 Spotlight Card (Ethical Hacking, Offensive Security & Incident Response) -->
+          <div class="arch-card arch-card-hover rounded-2xl p-5 sm:p-6 border-l-4 border-l-[var(--crimson)]">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded font-mono text-[10.5px] font-bold bg-[var(--crimson-soft)] text-[var(--crimson)] border border-[var(--crimson-border)]">
+                TRACK 02 · RED/PURPLE TEAM &amp; IR
+              </span>
+              <span class="font-mono text-[10.5px] text-[var(--text-muted)]">Jr Pentester · CEH &amp; PT1 Track</span>
+            </div>
+            <h2 class="editorial-title font-bold text-xl text-[var(--text-primary)]">
+              Ethical Hacking, Offensive Security &amp; Incident Response
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1.5 leading-relaxed">
+              Web &amp; network penetration testing (<strong class="text-[var(--text-primary)]">TryHackMe Jr Pentester</strong>, pursuing <strong class="text-[var(--text-primary)]">EC-Council CEH &amp; PT1</strong>), offensive exploit simulation (<strong class="text-[var(--text-primary)]">SpecterGrid</strong>), Python exploit &amp; CTF tooling (<code class="font-mono text-xs">pwntools</code>), and banking-grade <strong class="text-[var(--text-primary)]">Cyber Incident Response &amp; DFIR</strong>.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3.5 font-mono text-[10.5px]">
+              <span class="px-2 py-0.5 rounded arch-surface">Web &amp; Net Pentesting</span>
+              <span class="px-2 py-0.5 rounded arch-surface">SpecterGrid Range</span>
+              <span class="px-2 py-0.5 rounded arch-surface">pwntools &amp; Kali</span>
+              <span class="px-2 py-0.5 rounded arch-surface">Incident Response &amp; DFIR</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 01 — AI GOVERNANCE, LLM DATA PROTECTION & ADVERSARIAL SECURITY-->
+  <!-- ===================================================================== -->
+  <section id="ai-adversarial" class="py-14 lg:py-20 border-b arch-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-[var(--gold)] font-semibold mb-1.5">
+            SECTION 01 · NEXT-GENERATION ENTERPRISE READINESS
+          </div>
+          <h2 class="editorial-title font-bold text-3xl sm:text-4xl text-[var(--text-primary)]">
+            AI Governance, LLM Data Protection &amp; Adversarial Security
+          </h2>
+        </div>
+        <p class="text-sm text-[var(--text-muted)] max-w-md">
+          Helping modern organizations deploy Generative AI safely while stress-testing controls against real-world offensive attack chains.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Pillar 1: GenAI & LLM Privacy Governance -->
+        <article class="arch-card arch-card-hover rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md font-mono text-[10.5px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)]">
+                01 · AI &amp; LLM PRIVACY GOVERNANCE
+              </span>
+              <span class="font-mono text-xs text-[var(--text-muted)]">Art. 22 &amp; Art. 29</span>
+            </div>
+            <h3 class="editorial-title font-bold text-xl text-[var(--text-primary)]">
+              Generative AI &amp; LLM Privacy Governance
+            </h3>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-2 leading-relaxed">
+              Executing pre-launch <strong class="text-[var(--text-primary)]">DPIAs for enterprise AI deployments</strong>, enforcing <strong class="text-[var(--text-primary)]">GDPR Art. 22</strong> human-in-the-loop automated profiling safeguards, validating cross-border GPU inference transfers (<strong class="text-[var(--text-primary)]">EU SCCs &amp; SDAIA Saudi SCCs</strong>), and designing PII-masking proxy architectures &amp; zero-training vendor DPAs.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t arch-border flex flex-wrap gap-1.5 font-mono text-[10.5px] text-[var(--text-muted)]">
+            <span class="px-2 py-0.5 rounded arch-surface">AI Pre-Launch DPIAs</span>
+            <span class="px-2 py-0.5 rounded arch-surface">Zero-Training DPAs</span>
+            <span class="px-2 py-0.5 rounded arch-surface">PII Prompt Redaction</span>
+          </div>
+        </article>
+
+        <!-- Pillar 2: Enterprise Sensitive-Data Hygiene for AI Pipelines -->
+        <article class="arch-card arch-card-hover rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md font-mono text-[10.5px] font-bold bg-[var(--teal-soft)] text-[var(--teal)] border border-[var(--teal-border)]">
+                02 · AI DATA PIPELINE HYGIENE
+              </span>
+              <span class="font-mono text-xs text-[var(--text-muted)]">Informatica</span>
+            </div>
+            <h3 class="editorial-title font-bold text-xl text-[var(--text-primary)]">
+              Sensitive-Data Hygiene for AI Pipelines
+            </h3>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-2 leading-relaxed">
+              Configuring automated sensitive-data discovery, classification, and governance controls leveraging <strong class="text-[var(--text-primary)]">Informatica</strong> across multi-system architectures—ensuring regulated financial, credit, health, and biometric records never leak into unauthorized LLM prompts, RAG indexes, or training sets.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t arch-border flex flex-wrap gap-1.5 font-mono text-[10.5px] text-[var(--text-muted)]">
+            <span class="px-2 py-0.5 rounded arch-surface">Informatica Discovery</span>
+            <span class="px-2 py-0.5 rounded arch-surface">RAG / Prompt Guardrails</span>
+            <span class="px-2 py-0.5 rounded arch-surface">KSA Credit Classification</span>
+          </div>
+        </article>
+
+        <!-- Pillar 3: Ethical Hacking & Purple-Team Validation -->
+        <article class="arch-card arch-card-hover rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md font-mono text-[10.5px] font-bold bg-[var(--crimson-soft)] text-[var(--crimson)] border border-[var(--crimson-border)]">
+                03 · ADVERSARIAL VALIDATION
+              </span>
+              <span class="font-mono text-xs text-[var(--text-muted)]">Offensive + IR</span>
+            </div>
+            <h3 class="editorial-title font-bold text-xl text-[var(--text-primary)]">
+              Ethical Hacking &amp; Purple-Team Validation
+            </h3>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-2 leading-relaxed">
+              Stress-testing applications and networks from an attacker's perspective—<strong class="text-[var(--text-primary)]">SQLi, Stored XSS, Command Injection, Session Hijacking, ARP MITM, and AD password auditing</strong>—paired with cryptographic SHA-256 tamper-evident audit logging and rapid <strong class="text-[var(--text-primary)]">Cyber Incident Response</strong> triage.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t arch-border flex flex-wrap gap-1.5 font-mono text-[10.5px] text-[var(--text-muted)]">
+            <span class="px-2 py-0.5 rounded arch-surface">Exploit Simulation</span>
+            <span class="px-2 py-0.5 rounded arch-surface">SHA-256 Audit Ledger</span>
+            <span class="px-2 py-0.5 rounded arch-surface">72h Incident Triage</span>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 02 — INTERACTIVE ETHICAL HACKING RANGE & AI PRIVACY SUITE     -->
+  <!-- ===================================================================== -->
+  <section id="cyber-range" class="py-16 lg:py-24 border-b arch-border monograph-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-[var(--gold)] font-semibold mb-1.5">
+            SECTION 02 · INTERACTIVE OFFENSIVE &amp; LEGAL-TECH WORKBENCH
+          </div>
+          <h2 class="editorial-title font-bold text-3xl sm:text-4xl text-[var(--text-primary)]">
+            Ethical Hacking Cyber Range &amp; Python Privacy Suite
+          </h2>
+        </div>
+        <a href="https://github.com/RoryVII/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl arch-card arch-card-hover font-mono text-xs font-medium">
+          <span>Inspect Open-Source Repositories on GitHub</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SHOWCASE 1: SPECTERGRID ETHICAL HACKING RANGE + CTF CRYPTO LAB    -->
+      <!-- ================================================================= -->
+      <div class="arch-card rounded-2xl p-5 sm:p-8 mb-10">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b arch-border">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-bold bg-[var(--crimson-soft)] text-[var(--crimson)] border border-[var(--crimson-border)]">
+                SHOWCASE 01 · ETHICAL HACKING &amp; PURPLE-TEAM SIMULATOR
+              </span>
+              <span class="font-mono text-xs text-[var(--text-muted)]">Python · PyQt · PyInstaller · ScopeGuard · SHA-256 Hash Chain</span>
+            </div>
+            <h3 class="editorial-title font-bold text-2xl sm:text-3xl text-[var(--text-primary)]">
+              SpecterGrid — Open-Source 8-Lab Offensive &amp; Defensive Cyber Range
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] mt-1 max-w-3xl leading-relaxed">
+              Interactive Windows cyber range engineered in Python to safely simulate real-world <strong class="text-[var(--text-primary)]">ethical hacking attack chains</strong> and verify defensive mitigations across 8 labs—enforcing <code class="font-mono text-xs text-[var(--teal)]">ScopeGuard</code> private-IP (RFC1918) boundaries, Nmap/Active Directory parsing, and tamper-evident SHA-256 hash-chained audit logging.
+            </p>
+          </div>
+          <a href="https://github.com/RoryVII/SpecterGrid" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl arch-surface hover:border-[var(--crimson)] font-mono text-xs font-semibold flex items-center gap-2 shrink-0">
+            <span>SpecterGrid GitHub</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <!-- 8-Lab Cyber Range Simulator -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6">
+          <!-- Left (4 Cols): 8 Attack Labs -->
+          <div class="lg:col-span-4 space-y-2">
+            <div class="font-mono text-[10.5px] uppercase tracking-wider text-[var(--text-muted)] mb-2">
+              Select Ethical Hacking Lab (01–08)
+            </div>
+            <div id="specter-lab-list" class="grid grid-cols-2 lg:grid-cols-1 gap-2">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Right (8 Cols): Live Attack/Defense Topology + Real WebCrypto SHA-256 Ledger -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="p-3.5 rounded-xl arch-surface flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="font-mono text-[10px] uppercase text-[var(--text-muted)]">ACTIVE EXPLOIT / MITIGATION TOPOLOGY</div>
+                <div id="specter-lab-heading" class="font-serif font-bold text-lg text-[var(--text-primary)]" style="padding-bottom:0"></div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+                <button id="sg-btn-attack" onclick="setSpecterMode('attack')" class="px-3 py-1.5 rounded-lg font-semibold transition-all">
+                  Offensive Attack Chain
+                </button>
+                <button id="sg-btn-defense" onclick="setSpecterMode('defense')" class="px-3 py-1.5 rounded-lg font-semibold transition-all">
+                  Defensive Mitigation + ScopeGuard
+                </button>
+              </div>
+            </div>
+
+            <!-- Vector Network Topology Canvas -->
+            <div class="p-4 rounded-xl arch-surface">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3 font-mono text-[11px]">
+                <span class="px-2.5 py-0.5 rounded bg-[var(--teal-soft)] text-[var(--teal)] font-semibold">
+                  ScopeGuard: RFC1918 Private-IP Boundary Active (10.0.0.0/8 · 192.168.0.0/16)
+                </span>
+                <span id="sg-state-indicator" class="font-bold"></span>
+              </div>
+
+              <div class="w-full overflow-x-auto">
+                <svg viewBox="0 0 740 150" class="w-full min-w-[540px] h-auto select-none">
+                  <line id="sg-line-1" x1="160" y1="75" x2="250" y2="75" stroke="#BE123C" stroke-width="2.4" class="packet-stream" />
+                  <line id="sg-line-2" x1="410" y1="75" x2="495" y2="75" stroke="#BE123C" stroke-width="2.4" class="packet-stream" />
+                  <line x1="635" y1="75" x2="662" y2="75" stroke="#B57B14" stroke-width="2" stroke-dasharray="3 3" />
+
+                  <!-- Node 1: Red-Team / Pentest Node -->
+                  <g transform="translate(12, 28)">
+                    <rect width="148" height="94" rx="10" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.2" />
+                    <text x="12" y="22" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="9.5">01 · PENTEST HOST</text>
+                    <text x="12" y="43" fill="var(--text-primary)" font-family="Plus Jakarta Sans" font-weight="700" font-size="12.5">Attacker Node</text>
+                    <text id="sg-origin-ip" x="12" y="62" fill="var(--crimson)" font-family="JetBrains Mono" font-size="10"></text>
+                    <text id="sg-origin-vec" x="12" y="80" fill="var(--text-secondary)" font-family="JetBrains Mono" font-size="9.5"></text>
+                  </g>
+
+                  <!-- Node 2: ScopeGuard & Control Gate -->
+                  <g transform="translate(250, 22)">
+                    <rect id="sg-gate-rect" width="160" height="106" rx="10" fill="var(--bg-elevated)" stroke="#BE123C" stroke-width="1.6" />
+                    <text x="12" y="22" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="9.5">02 · SCOPEGUARD GATE</text>
+                    <text x="12" y="42" fill="var(--text-primary)" font-family="Plus Jakarta Sans" font-weight="700" font-size="12">Scope &amp; Control</text>
+                    <text id="sg-gate-status" x="12" y="62" fill="#BE123C" font-family="JetBrains Mono" font-weight="600" font-size="9.8"></text>
+                    <text x="12" y="80" fill="var(--text-secondary)" font-family="JetBrains Mono" font-size="9">Nmap / AD Topology</text>
+                    <text id="sg-gate-sub" x="12" y="95" fill="var(--teal)" font-family="JetBrains Mono" font-size="9"></text>
+                  </g>
+
+                  <!-- Node 3: Target System -->
+                  <g transform="translate(495, 28)">
+                    <rect width="140" height="94" rx="10" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.2" />
+                    <text x="12" y="22" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="9.5">03 · TARGET ASSET</text>
+                    <text id="sg-target-title" x="12" y="43" fill="var(--text-primary)" font-family="Plus Jakarta Sans" font-weight="700" font-size="12"></text>
+                    <text id="sg-target-ip" x="12" y="62" fill="var(--text-secondary)" font-family="JetBrains Mono" font-size="10"></text>
+                    <text id="sg-target-outcome" x="12" y="80" fill="#BE123C" font-family="JetBrains Mono" font-weight="600" font-size="9.5"></text>
+                  </g>
+
+                  <!-- Node 4: Hash-Chained Audit Ledger -->
+                  <g transform="translate(662, 28)">
+                    <rect width="68" height="94" rx="10" fill="var(--bg-elevated)" stroke="var(--gold)" stroke-width="1.2" />
+                    <text x="8" y="24" fill="var(--gold)" font-family="JetBrains Mono" font-weight="700" font-size="9">AUDIT</text>
+                    <text x="8" y="45" fill="var(--text-primary)" font-family="JetBrains Mono" font-weight="700" font-size="10.5">SHA256</text>
+                    <text id="sg-siem-tag" x="8" y="64" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="8.2"></text>
+                    <text x="8" y="81" fill="var(--teal)" font-family="JetBrains Mono" font-size="8.5">Chained</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3 pt-3 border-t arch-border text-xs">
+                <div>
+                  <span class="font-mono text-[10px] uppercase text-[var(--crimson)] font-bold block mb-0.5">Offensive Exploit Mechanics</span>
+                  <p id="sg-desc-attack" class="text-[var(--text-secondary)] leading-relaxed"></p>
+                </div>
+                <div>
+                  <span class="font-mono text-[10px] uppercase text-[var(--teal)] font-bold block mb-0.5">Remediation &amp; Incident Detection</span>
+                  <p id="sg-desc-defense" class="text-[var(--text-secondary)] leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live WebCrypto SHA-256 Hash-Chained Audit Ledger -->
+            <div class="rounded-xl bg-[#101319] text-[#E6EDF3] p-4 font-mono text-xs border border-[#283040]">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span class="text-[11px] font-bold text-emerald-400">WEBCRYPTO SHA-256 TAMPER-EVIDENT AUDIT LEDGER</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button onclick="executeSpecterAuditBlock()" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-400/40 hover:bg-rose-500/30 text-[11px] font-semibold transition-all">
+                    ▶ Simulate &amp; Log Event
+                  </button>
+                  <button onclick="testScopeGuardReject()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-400/30 hover:bg-amber-500/25 text-[10.5px] transition-all">
+                    Test Public IP Block (8.8.8.8)
+                  </button>
+                </div>
+              </div>
+              <div id="sg-audit-stream" class="space-y-2 max-h-36 overflow-y-auto pr-1 text-[11px]">
+                <!-- Populated via genuine WebCrypto SHA-256 chained blocks -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrated Offensive CTF Packet & Crypto Decoder Micro-Lab -->
+        <div class="mt-6 pt-6 border-t arch-border">
+          <div class="p-4 sm:p-5 rounded-xl arch-surface grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-5 space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-[var(--crimson-soft)] text-[var(--crimson)] border border-[var(--crimson-border)]">
+                  OFFENSIVE CTF MICRO-LAB
+                </span>
+                <span class="font-mono text-[11px] text-[var(--text-muted)]">Python · pwntools · Wireshark</span>
+              </div>
+              <h4 class="editorial-title font-bold text-lg text-[var(--text-primary)]" style="padding-bottom:0">
+                Packet &amp; Crypto Exploitation Decoder
+              </h4>
+              <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                Ongoing CTF practice spanning web exploitation, HTTP packet forensics, applied cryptography (<strong class="text-[var(--text-primary)]">RSA, XOR, SRP-6a</strong>), PNG/audio steganography, and binary exploitation. Test a XOR key against the intercepted TCP payload or click <strong class="text-[var(--text-primary)]">Auto-Crack</strong>:
+              </p>
+            </div>
+
+            <div class="lg:col-span-7 rounded-xl bg-[#101319] text-[#E6EDF3] p-4 border border-[#283040] font-mono text-xs space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[10.5px] text-rose-400 font-bold">INTERCEPTED C2 PACKET · SINGLE-BYTE XOR</span>
+                <div class="flex items-center gap-2">
+                  <select id="ctf-key-select" onchange="updateCtfInspector()" aria-label="Select XOR Key" class="bg-[#191E26] text-emerald-300 border border-white/15 rounded px-2.5 py-1 text-[11px] focus:outline-none">
+                    <option value="0">0x00 (Raw Hex Capture)</option>
+                    <option value="19">0x13 (Brute-Force Trial)</option>
+                    <option value="42">0x2A (Candidate Key 0x2A)</option>
+                  </select>
+                  <button type="button" onclick="quickSolveCtf()" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 hover:bg-emerald-500/30 text-[11px] font-semibold">
+                    ⚡ Auto-Crack
+                  </button>
+                </div>
+              </div>
+              <div id="ctf-hex-box" class="p-2.5 rounded-lg bg-black/45 border border-white/10 text-[11px] leading-relaxed break-all text-slate-300"></div>
+              <div id="ctf-status-msg" class="text-[10.5px] text-slate-400">Select a candidate key or run Auto-Crack to recover the ethical hacking flag.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SHOWCASE 2A: DATA PRIVACY COMPASS (PrivacyCompass Studio v2.0)    -->
+      <!-- ================================================================= -->
+      <div class="arch-card rounded-2xl p-5 sm:p-8 mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b arch-border">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)]">
+                SHOWCASE 02.A · PRIVACYCOMPASS STUDIO v2.0
+              </span>
+              <span class="font-mono text-xs text-[var(--text-muted)]">100% Python Standard Library · Zero External Pip Deps · Windows .EXE</span>
+            </div>
+            <h3 class="editorial-title font-bold text-2xl sm:text-3xl text-[var(--text-primary)]">
+              Data Privacy Compass — EU GDPR, Saudi PDPL &amp; AI Governance Suite
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] mt-1 max-w-3xl leading-relaxed">
+              Standalone legal-tech decision engine assessing <strong class="text-[var(--text-primary)]">Generative AI / LLM API deployments</strong>, <strong class="text-[var(--text-primary)]">EU GDPR</strong> vs. <strong class="text-[var(--text-primary)]">Saudi PDPL (SDAIA)</strong> lawful bases (including KSA's Credit = Sensitive Data rule, Art. 28 ID-copy ban, and Art. 29 cross-border GPU transfer rules), and 72-hour cyber breach triage:
+            </p>
+          </div>
+
+          <!-- 3 Interactive Sub-Tabs -->
+          <div class="flex flex-wrap gap-1.5 p-1.5 rounded-xl arch-surface font-mono text-xs shrink-0">
+            <button onclick="setCompassTab('wizard')" id="compass-tab-wizard" class="px-3 py-2 rounded-lg font-semibold transition-all bg-[var(--bg-elevated)] text-[var(--gold)] shadow-sm border arch-border">
+              1. Dual-Law &amp; AI Wizard
+            </button>
+            <button onclick="setCompassTab('radar')" id="compass-tab-radar" class="px-3 py-2 rounded-lg transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+              2. 6-Axis GDPR/PDPL Radar
+            </button>
+            <button onclick="setCompassTab('breach')" id="compass-tab-breach" class="px-3 py-2 rounded-lg transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+              3. 72h Breach &amp; Flashcard
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: DUAL-LAW & AI RISK WIZARD (Defaults to AI/LLM Workflow!) -->
+        <div id="compass-panel-wizard" class="pt-6 space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="pc-wiz-scope" class="block font-mono text-[11px] uppercase text-[var(--text-muted)] font-semibold mb-1.5">1. Jurisdiction</label>
+              <select id="pc-wiz-scope" onchange="evaluatePrivacyCompassWizard()" class="w-full px-3.5 py-2.5 rounded-xl arch-surface text-xs sm:text-sm font-medium focus:outline-none focus:border-[var(--gold)]">
+                <option value="both" selected>EU &amp; Saudi Arabia</option>
+                <option value="ksa">Saudi PDPL Only</option>
+                <option value="eu">EU GDPR Only</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="pc-wiz-data" class="block font-mono text-[11px] uppercase text-[var(--text-muted)] font-semibold mb-1.5">2. Data Type</label>
+              <select id="pc-wiz-data" onchange="evaluatePrivacyCompassWizard()" class="w-full px-3.5 py-2.5 rounded-xl arch-surface text-xs sm:text-sm font-medium focus:outline-none focus:border-[var(--gold)]">
+                <option value="prompts" selected>Customer Support Tickets / PII Prompts</option>
+                <option value="credit">Credit / Financial Data</option>
+                <option value="biometric">Biometric / Health Data</option>
+                <option value="standard">Standard Contact Data</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="pc-wiz-workflow" class="block font-mono text-[11px] uppercase text-[var(--text-muted)] font-semibold mb-1.5">3. Workflow</label>
+              <select id="pc-wiz-workflow" onchange="evaluatePrivacyCompassWizard()" class="w-full px-3.5 py-2.5 rounded-xl arch-surface text-xs sm:text-sm font-medium focus:outline-none focus:border-[var(--gold)]">
+                <option value="ai_llm" selected>External Generative AI / LLM API Inference</option>
+                <option value="fraud">Fraud &amp; Risk Scoring (Legitimate Interest Test)</option>
+                <option value="marketing">Direct WhatsApp / Email Marketing</option>
+                <option value="contract">Core Order / Contract Execution</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic Verdict Banner -->
+          <div id="pc-wiz-status-banner" class="p-3.5 rounded-xl border font-mono text-xs font-bold flex flex-wrap items-center justify-between gap-2"></div>
+
+          <!-- Side-by-Side EU GDPR vs Saudi PDPL Rulings -->
+          <div id="pc-wiz-rulings-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+          <!-- Unified Engineering & Governance Safeguard -->
+          <div class="p-4 rounded-xl arch-surface border-l-4 border-l-[var(--gold)] text-xs sm:text-sm">
+            <div class="font-mono text-[10.5px] uppercase tracking-wider text-[var(--gold)] font-bold mb-1">
+              UNIFIED ENGINEERING &amp; GOVERNANCE ARCHITECTURE
+            </div>
+            <p id="pc-wiz-fix" class="text-[var(--text-primary)] leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- TAB 2: 6-AXIS GDPR VS. SAUDI PDPL SVG RADAR -->
+        <div id="compass-panel-radar" class="pt-6 hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-6 p-4 rounded-2xl arch-surface flex flex-col items-center">
+              <div class="flex items-center gap-5 font-mono text-xs font-semibold mb-2">
+                <span class="flex items-center gap-1.5 text-[#2563EB]"><span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span> EU GDPR</span>
+                <span class="flex items-center gap-1.5 text-[#0F766E]"><span class="w-2.5 h-2.5 rounded-full bg-[#0F766E]"></span> Saudi PDPL (SDAIA)</span>
+              </div>
+              <div id="compass-radar-svg-box" class="w-full max-w-[390px]"></div>
+              <div class="font-mono text-[10.5px] text-[var(--text-muted)] mt-1">Click any axis metric on the right to inspect statutory comparison</div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-3">
+              <div id="compass-radar-bars" class="space-y-2"></div>
+              <div id="compass-radar-takeaway" class="p-4 rounded-xl bg-[var(--gold-soft)] border border-[var(--gold-border)] text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: 72-HOUR BREACH TRIAGE & FLIPPABLE FLASHCARD DRILL -->
+        <div id="compass-panel-breach" class="pt-6 hidden space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-3.5 rounded-xl arch-surface">
+              <div class="flex items-center justify-between font-mono text-xs mb-2">
+                <span class="text-[var(--text-muted)]">HOURS SINCE AWARENESS:</span>
+                <span id="pc-breach-hrs-label" class="font-bold text-[var(--gold)] text-sm">28h / 72h</span>
+              </div>
+              <input id="pc-breach-slider" type="range" min="0" max="96" value="28" oninput="evaluatePrivacyCompassBreach()" class="w-full accent-amber-600 cursor-pointer" />
+              <div class="flex justify-between font-mono text-[10px] text-[var(--text-muted)] mt-1">
+                <span>0h</span>
+                <span>72h Statutory Cap</span>
+                <span>96h Overdue</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="pc-breach-payload" class="block font-mono text-[11px] uppercase text-[var(--text-muted)] font-semibold mb-1.5">Compromised Dataset</label>
+              <select id="pc-breach-payload" onchange="evaluatePrivacyCompassBreach()" class="w-full px-3.5 py-2.5 rounded-xl arch-surface text-xs sm:text-sm font-medium focus:outline-none">
+                <option value="moderate" selected>Names, Mobile Numbers &amp; Order History</option>
+                <option value="severe">Credit Scores, AI Prompts, IBANs or Health</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="pc-breach-enc" class="block font-mono text-[11px] uppercase text-[var(--text-muted)] font-semibold mb-1.5">AES-256 Ciphertext Intact?</label>
+              <select id="pc-breach-enc" onchange="evaluatePrivacyCompassBreach()" class="w-full px-3.5 py-2.5 rounded-xl arch-surface text-xs sm:text-sm font-medium focus:outline-none">
+                <option value="no" selected>No — Plaintext / Keys Exposed</option>
+                <option value="yes">Yes — Keys Safe &amp; Unintelligible</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl arch-surface">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs mb-2">
+              <span id="pc-breach-clock-status" class="font-bold"></span>
+              <span class="text-[var(--text-muted)]">72-hour clock ticks continuously across weekends &amp; holidays</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--bg-primary)] overflow-hidden border arch-border">
+              <div id="pc-breach-bar" class="h-full rounded-full transition-all duration-200" style="width: 39%;"></div>
+            </div>
+          </div>
+
+          <div id="pc-breach-rulings" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+          <!-- Flippable Study Flashcard Drill -->
+          <div onclick="flipCompassFlashcard()" class="p-4 sm:p-5 rounded-xl arch-card hover:border-[var(--gold)] cursor-pointer transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div id="pc-fc-badge" class="font-mono text-[10px] uppercase tracking-wider text-[var(--gold)] font-bold">
+                PRACTITIONER FLASHCARD (CLICK TO FLIP)
+              </div>
+              <div id="pc-flashcard-body" class="text-xs sm:text-sm font-semibold text-[var(--text-primary)] leading-relaxed"></div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 font-mono text-xs" onclick="event.stopPropagation()">
+              <button type="button" onclick="flipCompassFlashcard()" class="px-3 py-1.5 rounded-lg arch-surface hover:border-[var(--gold)] font-semibold">Flip Card</button>
+              <button type="button" onclick="nextCompassFlashcard()" class="px-3 py-1.5 rounded-lg arch-surface hover:border-[var(--gold)]">Next ↻</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SHOWCASE 2B & 2C: MYMOON (SINGLE-MONITOR DIM) & STAR-FORGER-QR    -->
+      <!-- ================================================================= -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- TOOL B: MYMOON v1.0.0 — SINGLE-MONITOR INDEPENDENT DIMMING -->
+        <div class="arch-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[10.5px] font-bold text-[var(--gold)]">SHOWCASE 02.B · MYMOON v1.0.0 (PYQT6 .EXE)</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded arch-surface">MIT License</span>
+            </div>
+            <h3 class="editorial-title font-bold text-2xl text-[var(--text-primary)]">
+              MyMoon — Single-Monitor Independent Dimming Controller
+            </h3>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">
+              Open-source Windows desktop utility enabling independent per-display dimming with inactivity auto-dim timers. <strong class="text-[var(--text-primary)]">Click either monitor below</strong> to select it—dragging the slider dims <strong class="text-[var(--text-primary)]">ONLY that single selected monitor</strong> while the other monitor remains completely unchanged!
+            </p>
+
+            <!-- Unmistakable Dual-Monitor Interactive Preview -->
+            <div class="mt-5 p-4 rounded-xl arch-surface space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                <span class="text-[var(--text-muted)]">CLICK A DISPLAY TO SELECT TARGET:</span>
+                <span id="mymoon-active-pill" class="px-2.5 py-0.5 rounded bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)] font-bold">
+                  Selected: Monitor 2 — Secondary
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <!-- Monitor 1 — Primary (Default 100% Untouched) -->
+                <button type="button" onclick="selectMyMoonMonitor(1)" class="text-left focus:outline-none group">
+                  <div id="mymoon-bezel-1" class="relative h-28 rounded-xl overflow-hidden border-2 transition-all bg-gradient-to-br from-amber-50 via-white to-sky-100 text-slate-900 p-2.5 flex flex-col justify-between shadow-inner">
+                    <!-- Independent Darkness Layer for Monitor 1 ONLY -->
+                    <div id="mymoon-shade-1" class="absolute inset-0 bg-[#05070B] pointer-events-none transition-opacity duration-75" style="opacity: 0;"></div>
+
+                    <div class="relative z-10 flex items-center justify-between gap-1 font-mono text-[10px] font-bold">
+                      <span class="px-1.5 py-0.5 rounded bg-white/90 text-slate-900">Monitor 1 — Primary</span>
+                      <span id="mymoon-pct-1" class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900">100%</span>
+                    </div>
+
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span id="mymoon-tag-1" class="font-mono text-[9.5px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white shadow-xs">
+                        100% Untouched
+                      </span>
+                    </div>
+                  </div>
+                  <div class="w-10 h-1.5 bg-[var(--border-strong)] mx-auto rounded-b"></div>
+                </button>
+
+                <!-- Monitor 2 — Secondary (Default Selected & Dimmed to 40%) -->
+                <button type="button" onclick="selectMyMoonMonitor(2)" class="text-left focus:outline-none group">
+                  <div id="mymoon-bezel-2" class="relative h-28 rounded-xl overflow-hidden border-2 transition-all bg-gradient-to-br from-amber-50 via-white to-sky-100 text-slate-900 p-2.5 flex flex-col justify-between shadow-inner">
+                    <!-- Independent Darkness Layer for Monitor 2 ONLY -->
+                    <div id="mymoon-shade-2" class="absolute inset-0 bg-[#05070B] pointer-events-none transition-opacity duration-75" style="opacity: 0.52;"></div>
+
+                    <div class="relative z-10 flex items-center justify-between gap-1 font-mono text-[10px] font-bold">
+                      <span class="px-1.5 py-0.5 rounded bg-white/90 text-slate-900">Monitor 2 — Secondary</span>
+                      <span id="mymoon-pct-2" class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950">40%</span>
+                    </div>
+
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span id="mymoon-tag-2" class="font-mono text-[9.5px] font-bold px-2 py-0.5 rounded bg-amber-500 text-slate-950 shadow-xs">
+                        ● Selected Target
+                      </span>
+                    </div>
+                  </div>
+                  <div class="w-10 h-1.5 bg-[var(--border-strong)] mx-auto rounded-b"></div>
+                </button>
+              </div>
+
+              <!-- Independent Per-Monitor Brightness Slider -->
+              <div class="pt-1">
+                <div class="flex items-center justify-between font-mono text-xs mb-1.5">
+                  <span id="mymoon-slider-title" class="font-semibold text-[var(--text-primary)]">Monitor 2 — Secondary Brightness:</span>
+                  <span id="mymoon-slider-readout" class="font-bold text-[var(--gold)]">40%</span>
+                </div>
+                <input id="mymoon-slider" type="range" min="15" max="100" value="40" oninput="onMyMoonSliderInput(this.value)" aria-label="Selected Monitor Brightness" class="w-full accent-amber-600 cursor-pointer h-2" />
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t arch-border font-mono text-[11px]">
+                <span class="text-[var(--text-muted)]">Inactivity Auto-Dim Timer:</span>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="setMyMoonTimer('Off')" id="mm-t-Off" class="px-2.5 py-0.5 rounded arch-card">Off</button>
+                  <button type="button" onclick="setMyMoonTimer('5m')" id="mm-t-5m" class="px-2.5 py-0.5 rounded bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)] font-bold">5m Idle</button>
+                  <button type="button" onclick="setMyMoonTimer('15m')" id="mm-t-15m" class="px-2.5 py-0.5 rounded arch-card">15m Idle</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-3 border-t arch-border flex items-center justify-between font-mono text-xs">
+            <span class="text-[var(--text-muted)]">Python · PyQt6 · Multi-Monitor Win32 Overlay</span>
+            <a href="https://github.com/RoryVII/MyMoon" target="_blank" rel="noopener noreferrer" class="text-[var(--gold)] font-semibold hover:underline">MyMoon GitHub ↗</a>
+          </div>
+        </div>
+
+        <!-- TOOL C: STAR-FORGER-QR — MULTI-GRADIENT VECTOR QR GENERATOR -->
+        <div class="arch-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[10.5px] font-bold text-[var(--teal)]">SHOWCASE 02.C · STAR-FORGER-QR (VECTOR SVG .EXE)</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded arch-surface">Open-Source</span>
+            </div>
+            <h3 class="editorial-title font-bold text-2xl text-[var(--text-primary)]">
+              Star-Forger-QR — Multi-Gradient Vector QR Studio
+            </h3>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">
+              Python vector QR code generator supporting custom module geometry and multi-stop color gradients. Switch gradient presets and module shapes below to re-forge Ramzi's contact &amp; LinkedIn card live:
+            </p>
+
+            <div class="mt-5 p-4 rounded-xl arch-surface space-y-4">
+              <div>
+                <label for="sf-qr-input" class="block font-mono text-[10.5px] uppercase text-[var(--text-muted)] font-semibold mb-1">Encoded Portfolio / LinkedIn Payload</label>
+                <input id="sf-qr-input" type="text" value="https://www.linkedin.com/in/ramziiazar/" oninput="renderStarForgerQR()" class="w-full px-3 py-2 rounded-lg arch-card font-mono text-xs focus:outline-none focus:border-[var(--gold)]" />
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <div class="w-36 h-36 shrink-0 rounded-2xl p-2.5 bg-[#0F1218] border border-white/10 flex items-center justify-center shadow-inner">
+                  <svg id="sf-qr-svg" viewBox="0 0 210 210" class="w-full h-full"></svg>
+                </div>
+
+                <div class="space-y-3 w-full">
+                  <div>
+                    <div class="font-mono text-[10.5px] text-[var(--text-muted)] font-semibold mb-1.5">GRADIENT PRESET:</div>
+                    <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                      <button type="button" onclick="setStarForgerGrad('gold')" id="sf-grad-gold" class="px-2.5 py-1 rounded-lg bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)] font-bold">Burnished Gold</button>
+                      <button type="button" onclick="setStarForgerGrad('emerald')" id="sf-grad-emerald" class="px-2.5 py-1 rounded-lg arch-card">Riyadh Emerald</button>
+                      <button type="button" onclick="setStarForgerGrad('crimson')" id="sf-grad-crimson" class="px-2.5 py-1 rounded-lg arch-card">Red-Team Crimson</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="font-mono text-[10.5px] text-[var(--text-muted)] font-semibold mb-1.5">VECTOR MODULE SHAPE:</div>
+                    <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                      <button type="button" onclick="setStarForgerShape('dots')" id="sf-shape-dots" class="px-2.5 py-1 rounded-lg bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)] font-bold">Rounded Dots</button>
+                      <button type="button" onclick="setStarForgerShape('diamonds')" id="sf-shape-diamonds" class="px-2.5 py-1 rounded-lg arch-card">Diamonds</button>
+                      <button type="button" onclick="setStarForgerShape('squares')" id="sf-shape-squares" class="px-2.5 py-1 rounded-lg arch-card">Crisp Squares</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-3 border-t arch-border flex items-center justify-between font-mono text-xs">
+            <span class="text-[var(--text-muted)]">Python · Custom SVG Vector Geometry</span>
+            <a href="https://github.com/RoryVII/" target="_blank" rel="noopener noreferrer" class="text-[var(--teal)] font-semibold hover:underline">Explore on GitHub ↗</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 03 — PROFESSIONAL EXPERIENCE & ACADEMIC FOUNDATION            -->
+  <!-- ===================================================================== -->
+  <section id="experience" class="py-16 lg:py-24 border-b arch-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-[var(--gold)] font-semibold mb-1.5">SECTION 03 · VERIFIED CAREER &amp; ACADEMIC RECORD</div>
+          <h2 class="editorial-title font-bold text-3xl sm:text-4xl text-[var(--text-primary)]">Professional Experience &amp; Education</h2>
+        </div>
+        <p class="text-sm text-[var(--text-muted)] max-w-md">
+          Enterprise data privacy consulting at Devoteam paired with national financial-sector incident response and security operations at the Central Bank of Jordan.
+        </p>
+      </div>
+
+      <div class="space-y-6 mb-12">
+        <!-- Devoteam -->
+        <article class="arch-card arch-card-hover rounded-2xl p-6 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r arch-border pb-4 lg:pb-0 lg:pr-6 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)] mb-3">
+                  Jun 2026 – Present
+                </span>
+                <h3 class="editorial-title font-bold text-2xl text-[var(--text-primary)]">Devoteam</h3>
+                <div class="text-base font-semibold text-[var(--gold)]">Data Privacy Consultant</div>
+                <div class="font-mono text-xs text-[var(--text-muted)] mt-1.5">Amman, Jordan · Enterprise Consulting</div>
+              </div>
+              <div class="hidden lg:block pt-4 mt-6 border-t arch-border font-mono text-[11px] text-[var(--text-muted)]">
+                EU GDPR · Regional PDPL · DPIAs · Informatica · Technical RFPs
+              </div>
+            </div>
+
+            <div class="lg:col-span-8 flex flex-col justify-between space-y-5">
+              <ul class="space-y-3.5 text-sm sm:text-[15px] text-[var(--text-secondary)] leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-xs font-bold text-[var(--gold)] mt-1">01.</span>
+                  <span>Conduct comprehensive <strong class="text-[var(--text-primary)]">Data Protection Impact Assessments (DPIAs)</strong> and regulatory compliance gap analyses mapped against <strong class="text-[var(--text-primary)]">EU GDPR</strong> and regional <strong class="text-[var(--text-primary)]">Personal Data Protection Laws (PDPL)</strong> across enterprise client engagements.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-xs font-bold text-[var(--gold)] mt-1">02.</span>
+                  <span>Configure and apply automated data privacy, sensitive-data discovery, and governance controls leveraging <strong class="text-[var(--text-primary)]">Informatica</strong> within multi-system enterprise architectures.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-xs font-bold text-[var(--gold)] mt-1">03.</span>
+                  <span>Draft executive privacy compliance reports, risk-remediation roadmaps, and <strong class="text-[var(--text-primary)]">technical RFP proposals</strong> to support enterprise consulting engagements and data protection maturity.</span>
+                </li>
+              </ul>
+
+              <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+                <span class="px-2.5 py-1 rounded-md arch-surface">EU GDPR</span>
+                <span class="px-2.5 py-1 rounded-md arch-surface">Regional &amp; Saudi PDPL</span>
+                <span class="px-2.5 py-1 rounded-md arch-surface">DPIAs &amp; Gap Analysis</span>
+                <span class="px-2.5 py-1 rounded-md arch-surface">Informatica Data Privacy</span>
+                <span class="px-2.5 py-1 rounded-md arch-surface">Executive RFPs</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Central Bank of Jordan -->
+        <article class="arch-card arch-card-hover rounded-2xl p-6 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r arch-border pb-4 lg:pb-0 lg:pr-6 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold bg-[var(--teal-soft)] text-[var(--teal)] border border-[var(--teal-border)] mb-3">
+                  Jun 2025 – Aug 2025
+                </span>
+                <h3 class="editorial-title font-bold text-2xl text-[var(--text-primary)]">Central Bank of Jordan</h3>
+                <div class="text-base font-semibold text-[var(--teal)]">Cybersecurity Intern</div>
+                <div class="font-mono text-xs text-[var(--text-muted)] mt-1.5">Amman, Jordan · National Financial Infrastructure</div>
+              </div>
+              <div class="hidden lg:block pt-4 mt-6 border-t arch-border font-mono text-[11px] text-[var(--text-muted)]">
+                Cyber Incident Response · SecOps · IT Infrastructure · ISO/IEC 27001
+              </div>
+            </div>
+
+            <div class="lg:col-span-8 flex flex-col justify-between space-y-5">
+              <ul class="space-y-3.5 text-sm sm:text-[15px] text-[var(--text-secondary)] leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-xs font-bold text-[var(--teal)] mt-1">01.</span>
+                  <span>Completed structured technical rotations across critical financial-defense units including <strong class="text-[var(--text-primary)]">Cyber Incident Response</strong>, <strong class="text-[var(--text-primary)]">Cybersecurity Operations</strong>, <strong class="text-[var(--text-primary)]">IT Infrastructure</strong>, and <strong class="text-[var(--text-primary)]">Risk Management &amp; Compliance</strong>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-xs font-bold text-[var(--teal)] mt-1">02.</span>
+                  <span>Investigated banking-sector security telemetry, incident response triage workflows, and layered defensive controls safeguarding national financial infrastructure.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-xs font-bold text-[var(--teal)] mt-1">03.</span>
+                  <span>Assessed enterprise security policies, audit readiness, and operational risk controls against international frameworks including <strong class="text-[var(--text-primary)]">ISO/IEC 27001</strong>.</span>
+                </li>
+              </ul>
+
+              <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+                <span class="px-2.5 py-1 rounded-md arch-surface">Cyber Incident Response</span>
+                <span class="px-2.5 py-1 rounded-md arch-surface">Incident Triage Workflows</span>
+                <span class="px-2.5 py-1 rounded-md arch-surface">ISO/IEC 27001</span>
+                <span class="px-2.5 py-1 rounded-md arch-surface">Financial Telemetry</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Education & Spoken Languages -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 arch-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--gold)] font-semibold">UNIVERSITY EDUCATION</span>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded arch-surface text-[var(--text-secondary)]">Graduated Jan 2026</span>
+            </div>
+            <h3 class="editorial-title font-bold text-2xl text-[var(--text-primary)]">B.Sc. in Cybersecurity</h3>
+            <div class="text-sm sm:text-base font-semibold text-[var(--text-secondary)]">Princess Sumaya University for Technology (PSUT) · Amman, Jordan</div>
+            <div class="font-mono text-xs text-[var(--teal)] font-semibold mt-1">Cumulative Standing: Very Good</div>
+
+            <div class="mt-4 p-4 rounded-xl bg-[var(--gold-soft)] border border-[var(--gold-border)] text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed">
+              <strong class="font-semibold text-[var(--gold)]">Deliberate 2023 Career Pivot:</strong> Changed majors in 2023 to follow a dedicated passion for cybersecurity—graduating with a <em>Very Good</em> standing while earning ISC2-CC &amp; TryHackMe Jr Penetration Tester certifications, building open-source cyber ranges &amp; privacy suites, and completing banking &amp; consulting engagements.
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t arch-border flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+            <span><strong class="text-[var(--text-primary)]">IGCSE High School Diploma</strong> — Rosary Sisters' School – Marj</span>
+            <span class="font-mono">2007 – 2019</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 arch-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--gold)] font-semibold mb-2">SPOKEN LANGUAGES</div>
+            <h3 class="editorial-title font-bold text-2xl text-[var(--text-primary)]">Multilingual Consulting Fluency</h3>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">
+              Capable of authoring bilingual Arabic/English PDPL &amp; GDPR privacy documentation, briefing executive boards, and collaborating across European and MENA security teams.
+            </p>
+          </div>
+
+          <div class="space-y-2.5 mt-5">
+            <div class="p-3 rounded-xl arch-surface flex items-center justify-between">
+              <div>
+                <div class="font-semibold text-sm text-[var(--text-primary)]">English</div>
+                <div class="text-xs text-[var(--text-muted)]">Executive Advisory &amp; Technical Reporting (IGCSE)</div>
+              </div>
+              <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-[var(--teal-soft)] text-[var(--teal)]">C2 / Fluent</span>
+            </div>
+            <div class="p-3 rounded-xl arch-surface flex items-center justify-between">
+              <div>
+                <div class="font-semibold text-sm text-[var(--text-primary)]">Arabic</div>
+                <div class="text-xs text-[var(--text-muted)]">Mother Tongue · Regional &amp; Saudi PDPL Fluency</div>
+              </div>
+              <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-[var(--gold-soft)] text-[var(--gold)]">Native</span>
+            </div>
+            <div class="p-3 rounded-xl arch-surface flex items-center justify-between">
+              <div>
+                <div class="font-semibold text-sm text-[var(--text-primary)]">French</div>
+                <div class="text-xs text-[var(--text-muted)]">Certified Diplôme d'Études en Langue Française</div>
+              </div>
+              <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded arch-card text-[var(--text-secondary)]">A2 — DELF A1 &amp; A2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 04 — TECHNICAL SKILLS & CERTIFICATIONS ARSENAL (4 HEADLINES)  -->
+  <!-- ===================================================================== -->
+  <section id="skills-certs" class="py-16 lg:py-24 border-b arch-border monograph-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-[var(--gold)] font-semibold mb-1.5">SECTION 04 · 4-DOMAIN ARSENAL &amp; CREDLY VAULT</div>
+          <h2 class="editorial-title font-bold text-3xl sm:text-4xl text-[var(--text-primary)]">Technical Skills &amp; Certifications Arsenal</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <button onclick="setSkillLens('all')" data-skilllens="all" class="skill-lens-btn px-3.5 py-2 rounded-xl font-semibold btn-gold transition-all">
+            All 4 Domains
+          </button>
+          <button onclick="setSkillLens('privacy')" data-skilllens="privacy" class="skill-lens-btn px-3.5 py-2 rounded-xl arch-card hover:border-[var(--gold)] transition-all">
+            AI Privacy &amp; GRC
+          </button>
+          <button onclick="setSkillLens('pentest')" data-skilllens="pentest" class="skill-lens-btn px-3.5 py-2 rounded-xl arch-card hover:border-[var(--crimson)] transition-all">
+            Ethical Hacking
+          </button>
+          <button onclick="setSkillLens('ir')" data-skilllens="ir" class="skill-lens-btn px-3.5 py-2 rounded-xl arch-card hover:border-[var(--teal)] transition-all">
+            Incident Response &amp; DFIR
+          </button>
+          <button onclick="setSkillLens('eng')" data-skilllens="eng" class="skill-lens-btn px-3.5 py-2 rounded-xl arch-card hover:border-[var(--gold)] transition-all">
+            Python &amp; Cloud
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Sharp Skill Domain Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+
+        <!-- Domain 1: Data Privacy, AI Governance & GRC -->
+        <div data-skillcard="privacy" class="skill-domain-card arch-card rounded-2xl p-6 transition-all duration-300">
+          <div class="pb-3 mb-4 border-b arch-border">
+            <span class="font-mono text-[10px] uppercase font-bold text-[var(--gold)]">DOMAIN 01 · REGULATORY &amp; AI GOVERNANCE</span>
+            <h3 class="editorial-title font-bold text-xl text-[var(--text-primary)]">Data Privacy, AI Governance &amp; GRC</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-3 py-1.5 rounded-lg arch-surface">EU GDPR</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Saudi &amp; Regional PDPL (SDAIA)</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">AI &amp; Automated Profiling DPIAs (Art. 22)</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">ISO/IEC 27001</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">HIPAA</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Informatica Data Privacy</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Regulatory Gap Analysis</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Data Governance</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Technical RFPs</span>
+          </div>
+        </div>
+
+        <!-- Domain 2: Ethical Hacking, Pentesting & Offensive Labs -->
+        <div data-skillcard="pentest" class="skill-domain-card arch-card rounded-2xl p-6 transition-all duration-300">
+          <div class="pb-3 mb-4 border-b arch-border">
+            <span class="font-mono text-[10px] uppercase font-bold text-[var(--crimson)]">DOMAIN 02 · OFFENSIVE SECURITY &amp; RED-TEAM LABS</span>
+            <h3 class="editorial-title font-bold text-xl text-[var(--text-primary)]">Ethical Hacking, Pentesting &amp; Offensive Labs</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Kali Linux</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Nmap</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">SQLi &amp; Stored XSS</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Command Injection &amp; Session Hijacking</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">ARP MITM</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Password Cracking</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">pwntools</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Cryptography &amp; Steganography CTFs</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Cisco Packet Tracer</span>
+          </div>
+        </div>
+
+        <!-- Domain 3: Cyber Incident Response, DFIR & Threat Detection -->
+        <div data-skillcard="ir" class="skill-domain-card arch-card rounded-2xl p-6 transition-all duration-300">
+          <div class="pb-3 mb-4 border-b arch-border">
+            <span class="font-mono text-[10px] uppercase font-bold text-[var(--teal)]">DOMAIN 03 · DIGITAL FORENSICS &amp; THREAT DETECTION</span>
+            <h3 class="editorial-title font-bold text-xl text-[var(--text-primary)]">Cyber Incident Response, DFIR &amp; Threat Detection</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Incident Triage Workflows</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Autopsy</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">FTK Imager</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Wireshark</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">HxD &amp; OSFMount</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">ExifRead</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Splunk &amp; IBM QRadar</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Wazuh &amp; Security Onion</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Snort (IDS/IPS) &amp; EDR</span>
+          </div>
+        </div>
+
+        <!-- Domain 4: Security Engineering, Python & Cloud -->
+        <div data-skillcard="eng" class="skill-domain-card arch-card rounded-2xl p-6 transition-all duration-300">
+          <div class="pb-3 mb-4 border-b arch-border">
+            <span class="font-mono text-[10px] uppercase font-bold text-[var(--gold)]">DOMAIN 04 · SOFTWARE &amp; CLOUD SECURITY</span>
+            <h3 class="editorial-title font-bold text-xl text-[var(--text-primary)]">Security Engineering, Python &amp; Cloud</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Python (PyQt6, Cyber Range Sim)</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Legal-Tech &amp; Desktop Tooling (.exe)</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">SHA-256 Audit Chaining</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">SQL</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">C++ &amp; C</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">AWS Cloud Security</span>
+            <span class="px-3 py-1.5 rounded-lg arch-surface">Google Cloud</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Certifications Vault -->
+      <div class="arch-card rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b arch-border">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--gold)] font-semibold">VERIFIED DIGITAL CREDENTIALS &amp; 2026–2027 TARGETS</div>
+            <h3 class="editorial-title font-bold text-2xl sm:text-3xl text-[var(--text-primary)]">Certifications &amp; Specialized Training Vault</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="https://www.credly.com/users/ramzi-azar/badges/credly" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl btn-gold font-mono text-xs font-semibold transition-all flex items-center gap-2 shadow-sm">
+              <span>Verify Badges on Credly</span>
+              <span>↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/ramziiazar/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl arch-surface hover:border-[var(--gold)] font-mono text-xs font-medium flex items-center gap-2">
+              <span>More Certificates on LinkedIn</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs">
+          <button onclick="filterCerts('all')" data-certtab="all" class="cert-tab-btn px-3 py-1.5 rounded-lg font-semibold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)]">All Credentials</button>
+          <button onclick="filterCerts('core')" data-certtab="core" class="cert-tab-btn px-3 py-1.5 rounded-lg arch-surface">Earned Core Certifications</button>
+          <button onclick="filterCerts('roadmap')" data-certtab="roadmap" class="cert-tab-btn px-3 py-1.5 rounded-lg arch-surface">Active Roadmap (2026–2027)</button>
+          <button onclick="filterCerts('specialized')" data-certtab="specialized" class="cert-tab-btn px-3 py-1.5 rounded-lg arch-surface">Audit, Networking &amp; Cloud</button>
+        </div>
+
+        <div id="certs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 05 — LEADERSHIP, VOLUNTEERING & EXTRACURRICULARS              -->
+  <!-- ===================================================================== -->
+  <section id="volunteering" class="py-16 lg:py-24 border-b arch-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-[var(--gold)] font-semibold mb-1.5">SECTION 05 · COMMUNITY MENTORSHIP, DIPLOMACY &amp; IMPACT</div>
+          <h2 class="editorial-title font-bold text-3xl sm:text-4xl text-[var(--text-primary)]">Leadership, Volunteering &amp; Extracurriculars</h2>
+        </div>
+        <p class="text-sm text-[var(--text-muted)] max-w-md">
+          Youth cybersecurity education, multi-year policy debate, and measurable environmental leadership.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Featured Rosary's Youth Conference + Principal's Certificate & Engraved R.A. Pen -->
+        <article class="lg:col-span-12 arch-card rounded-2xl p-6 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)]">
+                  2026 · VOLUNTEER SPEAKER &amp; EDUCATOR
+                </span>
+                <span class="font-mono text-xs text-[var(--text-muted)]">Rosary School · Three Interactive Workshops</span>
+              </div>
+              <h3 class="editorial-title font-bold text-2xl sm:text-3xl text-[var(--text-primary)]">
+                Mindful Tech &amp; Cybersecurity Workshops Speaker — Rosary's Youth Conference
+              </h3>
+              <p class="text-sm sm:text-[15px] text-[var(--text-secondary)] leading-relaxed">
+                Volunteered to design and deliver <strong class="text-[var(--text-primary)]">three interactive workshops</strong> on cybersecurity fundamentals and digital well-being to high school students—translating practical threat awareness, privacy hygiene, and healthy technology habits for younger learners.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="p-5 rounded-2xl bg-[var(--gold-soft)] border border-[var(--gold-border)] space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10.5px] uppercase tracking-wider font-bold text-[var(--gold)]">
+                    PRINCIPAL'S RECOGNITION &amp; KEEPSAKE
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full arch-card font-serif font-bold text-xs text-[var(--gold)]" style="padding-bottom:0">
+                    R.A.
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed">
+                  Honored personally by the Rosary School Principal with a formal <strong>Certificate of Appreciation</strong> and a thoughtful personal gift—<strong>a custom pen engraved with Ramzi's own initials (<code class="font-mono font-bold text-[var(--gold)]">R.A.</code>)</strong> in recognition of volunteering his time and mentorship.
+                </p>
+                <div class="pt-2 border-t border-[var(--gold-border)] flex items-center gap-2 font-mono text-[11px] text-[var(--gold)] font-semibold">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                  <span>Certificate of Appreciation + Custom Engraved Initials Pen</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- MUN (2016–2020) -->
+        <article class="lg:col-span-6 arch-card arch-card-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-bold bg-[var(--cobalt-soft)] text-[var(--cobalt)] border border-[var(--cobalt-border)]">
+                2016 – 2020 · DIPLOMACY &amp; DEBATE
+              </span>
+              <span class="font-mono text-xs text-[var(--text-muted)]">Multiple MUN Certificates</span>
+            </div>
+            <h3 class="editorial-title font-bold text-2xl text-[var(--text-primary)]">
+              Conference Delegate &amp; Public Speaker — Model United Nations (MUN)
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed">
+              Represented delegations across multiple regional MUN conferences, earning multiple certificates and sharpening executive communication, structured policy debate, and multi-stakeholder negotiation skills essential for C-suite security &amp; privacy consulting.
+            </p>
+          </div>
+          <div class="mt-5 pt-3.5 border-t arch-border flex flex-wrap gap-2 font-mono text-[11px] text-[var(--text-muted)]">
+            <span class="px-2.5 py-0.5 rounded arch-surface">Executive Public Speaking</span>
+            <span class="px-2.5 py-0.5 rounded arch-surface">Policy Debate</span>
+            <span class="px-2.5 py-0.5 rounded arch-surface">Negotiation</span>
+          </div>
+        </article>
+
+        <!-- JREDS (Aug 2017 – May 2018) -->
+        <article class="lg:col-span-6 arch-card arch-card-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-bold bg-[var(--teal-soft)] text-[var(--teal)] border border-[var(--teal-border)]">
+                AUG 2017 – MAY 2018 · ~30% WASTE REDUCTION
+              </span>
+              <span class="font-mono text-xs text-[var(--text-muted)]">Certificate of Recognition</span>
+            </div>
+            <h3 class="editorial-title font-bold text-2xl text-[var(--text-primary)]">
+              Leadership Team Member — The Royal Marine Conservation Society of Jordan (JREDS)
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed">
+              Spearheaded a campus sustainability initiative reducing surrounding plastic waste by <strong class="text-[var(--text-primary)]">~30%</strong> by upcycling discarded plastic bottles into reusable planting pots; awarded an official Certificate of Recognition.
+            </p>
+          </div>
+          <div class="mt-5 pt-3.5 border-t arch-border flex flex-wrap gap-2 font-mono text-[11px] text-[var(--text-muted)]">
+            <span class="px-2.5 py-0.5 rounded arch-surface">Team Leadership</span>
+            <span class="px-2.5 py-0.5 rounded arch-surface">~30% Plastic Reduction</span>
+            <span class="px-2.5 py-0.5 rounded arch-surface">Sustainability</span>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 06 — PREPARE TAILORED INQUIRY (ramzi.azar3@gmail.com)         -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="py-16 lg:py-24 monograph-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left (5 Cols): Direct Contact Details -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest text-[var(--gold)] font-semibold mb-1.5">SECTION 06 · DIRECT OUTREACH</div>
+            <h2 class="editorial-title font-bold text-3xl sm:text-4xl text-[var(--text-primary)]">
+              Connect on AI Privacy, Ethical Hacking &amp; Security Roles.
+            </h2>
+            <p class="text-sm sm:text-base text-[var(--text-secondary)] mt-3 leading-relaxed">
+              Open to conversations with recruiters, hiring managers, and consulting leaders across <strong class="text-[var(--text-primary)]">Data Privacy, AI Governance &amp; GRC</strong> as well as <strong class="text-[var(--text-primary)]">Ethical Hacking, Pentesting &amp; Cyber Incident Response</strong>. Based in <strong class="text-[var(--text-primary)]">Amman, Jordan</strong> and <strong class="text-[var(--teal)]">Open to Relocation</strong>.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="arch-card rounded-xl p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-mono text-[10px] uppercase text-[var(--text-muted)]">DIRECT EMAIL</div>
+                <div class="font-mono text-sm font-semibold text-[var(--text-primary)] mt-0.5">ramzi.azar3@gmail.com</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="copyToClipboard('ramzi.azar3@gmail.com', 'Email address')" class="px-3 py-1.5 rounded-lg arch-surface hover:border-[var(--gold)] font-mono text-xs">
+                  Copy
+                </button>
+                <a href="mailto:ramzi.azar3@gmail.com" target="_top" class="px-3 py-1.5 rounded-lg btn-gold font-mono text-xs font-semibold">
+                  Email ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="arch-card rounded-xl p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-mono text-[10px] uppercase text-[var(--text-muted)]">DIRECT PHONE · AMMAN, JORDAN</div>
+                <div class="font-mono text-sm font-semibold text-[var(--text-primary)] mt-0.5">+962 79 588 4148</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="copyToClipboard('+962 79 588 4148', 'Phone number')" class="px-3 py-1.5 rounded-lg arch-surface hover:border-[var(--teal)] font-mono text-xs">
+                  Copy
+                </button>
+                <a href="tel:+962795884148" class="px-3 py-1.5 rounded-lg arch-surface hover:border-[var(--teal)] font-mono text-xs font-semibold">
+                  Call ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <a href="https://www.linkedin.com/in/ramziiazar/" target="_blank" rel="noopener noreferrer" class="arch-card arch-card-hover rounded-xl p-3.5 text-center">
+              <div class="font-mono text-[10px] text-[var(--text-muted)]">LINKEDIN</div>
+              <div class="text-xs font-semibold mt-1 text-[var(--cobalt)]">Connect ↗</div>
+            </a>
+            <a href="https://github.com/RoryVII/" target="_blank" rel="noopener noreferrer" class="arch-card arch-card-hover rounded-xl p-3.5 text-center">
+              <div class="font-mono text-[10px] text-[var(--text-muted)]">GITHUB</div>
+              <div class="text-xs font-semibold mt-1 text-[var(--text-primary)]">Projects ↗</div>
+            </a>
+            <a href="https://www.credly.com/users/ramzi-azar/badges/credly" target="_blank" rel="noopener noreferrer" class="arch-card arch-card-hover rounded-xl p-3.5 text-center">
+              <div class="font-mono text-[10px] text-[var(--text-muted)]">CREDLY</div>
+              <div class="text-xs font-semibold mt-1 text-[var(--gold)]">Badges ↗</div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right (7 Cols): Prepare Tailored Inquiry Composer -> ramzi.azar3@gmail.com -->
+        <div class="lg:col-span-7">
+          <div class="arch-card rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b arch-border">
+              <div>
+                <h3 class="editorial-title font-bold text-2xl text-[var(--text-primary)]" style="padding-bottom:0">Prepare Tailored Inquiry</h3>
+                <div class="font-mono text-xs text-[var(--teal)] font-medium mt-0.5">
+                  Direct Recipient: ramzi.azar3@gmail.com
+                </div>
+              </div>
+              <button type="button" onclick="loadInquiryTemplate(true)" class="px-3 py-1.5 rounded-lg arch-surface hover:border-[var(--gold)] font-mono text-xs font-semibold text-[var(--gold)] transition-all">
+                ✨ Auto-Fill Track Template
+              </button>
+            </div>
+
+            <form onsubmit="sendTailoredInquiry(event)" class="space-y-4">
+              <div>
+                <label for="inq-track" class="block font-mono text-[11px] uppercase text-[var(--text-muted)] font-semibold mb-1.5">Opportunity / Track</label>
+                <select id="inq-track" onchange="loadInquiryTemplate(false)" class="w-full px-3.5 py-2.5 rounded-xl arch-surface text-sm font-medium focus:outline-none focus:border-[var(--gold)]">
+                  <option value="Data Privacy, AI Governance & GRC Role">1. Data Privacy, AI Governance &amp; GRC Role</option>
+                  <option value="Ethical Hacking, Pentesting & Incident Response Role">2. Ethical Hacking, Pentesting &amp; Incident Response Role</option>
+                  <option value="Hybrid Security & Privacy Consulting">3. Hybrid Security &amp; Privacy Consulting</option>
+                  <option value="Speaking / Collaboration">4. Speaking / Collaboration</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div>
+                  <label for="inq-name" class="block font-mono text-[11px] uppercase text-[var(--text-muted)] font-semibold mb-1.5">Your Name</label>
+                  <input id="inq-name" type="text" required placeholder="Jordan Taylor" class="w-full px-3.5 py-2.5 rounded-xl arch-surface text-sm focus:outline-none focus:border-[var(--gold)]" />
+                </div>
+                <div>
+                  <label for="inq-org" class="block font-mono text-[11px] uppercase text-[var(--text-muted)] font-semibold mb-1.5">Organization</label>
+                  <input id="inq-org" type="text" placeholder="Company / Practice" class="w-full px-3.5 py-2.5 rounded-xl arch-surface text-sm focus:outline-none focus:border-[var(--gold)]" />
+                </div>
+                <div>
+                  <label for="inq-email" class="block font-mono text-[11px] uppercase text-[var(--text-muted)] font-semibold mb-1.5">Reply-To Email</label>
+                  <input id="inq-email" type="email" required placeholder="jordan@company.com" class="w-full px-3.5 py-2.5 rounded-xl arch-surface text-sm focus:outline-none focus:border-[var(--gold)]" />
+                </div>
+              </div>
+
+              <div>
+                <label for="inq-message" class="block font-mono text-[11px] uppercase text-[var(--text-muted)] font-semibold mb-1.5">Tailored Message</label>
+                <textarea id="inq-message" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl arch-surface text-sm leading-relaxed focus:outline-none focus:border-[var(--gold)]"></textarea>
+              </div>
+
+              <div class="space-y-2.5 pt-1">
+                <button type="submit" class="w-full py-3.5 px-5 rounded-xl btn-gold font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  <span>Send via Email App to ramzi.azar3@gmail.com</span>
+                </button>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button type="button" onclick="openInGmailWeb()" class="py-2.5 px-4 rounded-xl arch-surface hover:border-[var(--gold)] text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+                    <span>Compose in Gmail Web</span>
+                    <span>↗</span>
+                  </button>
+                  <button type="button" onclick="copyInquiryDraft()" class="py-2.5 px-4 rounded-xl arch-surface hover:border-[var(--teal)] text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+                    <span>Copy Email &amp; Message</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t arch-border bg-[var(--bg-secondary)] py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[var(--text-muted)]">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-semibold text-[var(--text-primary)]">Ramzi Azar</span>
+        <span>·</span>
+        <span>Cybersecurity, AI Privacy &amp; Ethical Hacking</span>
+        <span>·</span>
+        <span>Amman, Jordan (Open to Relocation)</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openCLI()" class="hover:text-[var(--gold)] transition-colors">Terminal (⌘K)</button>
+        <span>·</span>
+        <button onclick="toggleRecruiterDrawer(true)" class="hover:text-[var(--gold)] transition-colors">Recruiter Brief</button>
+        <span>·</span>
+        <button onclick="window.print()" class="hover:text-[var(--gold)] transition-colors">Print / Save PDF</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER RECRUITER BRIEF DRAWER                                     -->
+  <!-- ===================================================================== -->
+  <div id="recruiter-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleRecruiterDrawer(false)" class="absolute inset-0 bg-black/60 backdrop-blur-xs"></div>
+
+    <aside class="absolute right-0 top-0 h-full w-full max-w-xl bg-[var(--bg-elevated)] border-l arch-border shadow-2xl flex flex-col justify-between overflow-y-auto p-6 sm:p-8">
+      <div class="space-y-5">
+        <div class="flex items-start justify-between border-b arch-border pb-4">
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-[var(--gold)] font-bold">60-SECOND EXECUTIVE RECRUITER BRIEF</div>
+            <h2 class="editorial-title font-bold text-2xl text-[var(--text-primary)]" style="padding-bottom:0">Ramzi Azar</h2>
+            <p class="font-mono text-xs text-[var(--text-muted)]">ISC2-CC · TryHackMe Jr Penetration Tester · B.Sc. Cyber (PSUT)</p>
+          </div>
+          <button onclick="toggleRecruiterDrawer(false)" aria-label="Close Recruiter Brief" class="p-2 rounded-lg arch-surface hover:border-[var(--gold)]">
+            ✕
+          </button>
+        </div>
+
+        <!-- Side-by-Side Track 01 vs Track 02 Comparison -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="p-4 rounded-xl arch-surface border-t-2 border-t-[var(--gold)] space-y-2">
+            <div class="font-mono text-[10px] font-bold text-[var(--gold)]">TRACK 01 FIT</div>
+            <div class="font-serif font-bold text-base text-[var(--text-primary)]" style="padding-bottom:0">Data Privacy, AI Governance &amp; GRC</div>
+            <ul class="text-xs text-[var(--text-secondary)] space-y-1.5 leading-relaxed">
+              <li>• Devoteam Data Privacy Consultant (GDPR &amp; PDPL DPIAs, gap analyses, RFPs).</li>
+              <li>• Informatica sensitive-data discovery &amp; AI pipeline data hygiene.</li>
+              <li>• Creator of <em>Data Privacy Compass</em> (GDPR, Saudi PDPL &amp; LLM governance suite).</li>
+              <li>• Pursuing IAPP CIPP/E (2026–2027).</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl arch-surface border-t-2 border-t-[var(--crimson)] space-y-2">
+            <div class="font-mono text-[10px] font-bold text-[var(--crimson)]">TRACK 02 FIT</div>
+            <div class="font-serif font-bold text-base text-[var(--text-primary)]" style="padding-bottom:0">Ethical Hacking, Offensive Sec &amp; IR</div>
+            <ul class="text-xs text-[var(--text-secondary)] space-y-1.5 leading-relaxed">
+              <li>• Certified TryHackMe Jr Penetration Tester; pursuing EC-Council CEH &amp; PT1.</li>
+              <li>• Creator of <em>SpecterGrid</em> 8-lab Python attack-chain &amp; ScopeGuard cyber range.</li>
+              <li>• Central Bank of Jordan Cyber Incident Response &amp; SecOps rotations.</li>
+              <li>• Active CTF exploitation (<code class="font-mono">pwntools</code>, Wireshark, DFIR).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl arch-surface space-y-2 text-xs">
+          <div class="flex justify-between gap-2">
+            <span class="font-mono text-[var(--text-muted)]">DEGREE:</span>
+            <span class="font-semibold text-right">B.Sc. Cybersecurity @ PSUT (Jan 2026 · Very Good)</span>
+          </div>
+          <div class="flex justify-between gap-2 border-t arch-border pt-2">
+            <span class="font-mono text-[var(--text-muted)]">BASE &amp; MOBILITY:</span>
+            <span class="font-semibold text-right text-[var(--teal)]">Amman, Jordan · Open to Relocation</span>
+          </div>
+          <div class="flex justify-between gap-2 border-t arch-border pt-2">
+            <span class="font-mono text-[var(--text-muted)]">LANGUAGES:</span>
+            <span class="font-semibold text-right">English (C2) · Arabic (Native) · French (A2 DELF)</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 font-mono text-xs">
+          <button onclick="copyToClipboard('ramzi.azar3@gmail.com', 'Email address')" class="py-2.5 px-3 rounded-xl arch-surface hover:border-[var(--gold)] font-semibold">
+            Copy Email (ramzi.azar3@gmail.com)
+          </button>
+          <button onclick="copyToClipboard('+962 79 588 4148', 'Phone number')" class="py-2.5 px-3 rounded-xl arch-surface hover:border-[var(--teal)] font-semibold">
+            Copy Phone (+962 79 588 4148)
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-5 mt-5 border-t arch-border">
+        <button onclick="printExecutiveSummary()" class="w-full py-3 px-4 rounded-xl btn-gold font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm">
+          <span>Print / Save Executive CV Summary as PDF</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ⌘K INTERACTIVE SECURITY TERMINAL (ramzi@portfolio:~$)                 -->
+  <!-- ===================================================================== -->
+  <div id="cli-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeCLI()" class="absolute inset-0 bg-black/70 backdrop-blur-xs"></div>
+
+    <div class="relative z-10 w-full max-w-2xl rounded-2xl bg-[#0D1016] text-[#F3F1EC] border border-white/15 shadow-2xl overflow-hidden font-mono text-xs">
+      <div class="px-4 py-3 bg-[#151A23] border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span class="ml-2 text-[11px] text-slate-400">ramzi@portfolio:~ — Interactive Security &amp; AI Governance Shell</span>
+        </div>
+        <button onclick="closeCLI()" class="text-slate-400 hover:text-white px-1.5 py-0.5 rounded">ESC ✕</button>
+      </div>
+
+      <!-- Clickable Quick-Command Chips -->
+      <div class="px-4 py-2.5 bg-[#11151D] border-b border-white/10 flex flex-wrap items-center gap-1.5">
+        <span class="text-[10px] text-slate-400 mr-1">QUICK RUN:</span>
+        <button onclick="runCLICommand('whoami')" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 text-amber-300">whoami</button>
+        <button onclick="runCLICommand('pentest')" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 text-rose-300">pentest</button>
+        <button onclick="runCLICommand('ai-gov')" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 text-amber-300">ai-gov</button>
+        <button onclick="runCLICommand('spectergrid')" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 text-rose-300">spectergrid</button>
+        <button onclick="runCLICommand('compass')" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 text-emerald-300">compass</button>
+        <button onclick="runCLICommand('certs')" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 text-sky-300">certs</button>
+        <button onclick="runCLICommand('volunteer')" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 text-amber-300">volunteer</button>
+        <button onclick="runCLICommand('contact')" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 text-emerald-300">contact</button>
+        <button onclick="runCLICommand('clear')" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 text-slate-400">clear</button>
+      </div>
+
+      <div id="cli-output" class="p-4 h-72 sm:h-80 overflow-y-auto space-y-3 leading-relaxed">
+        <div class="text-slate-400">
+          Session initialized: <span class="text-amber-300">ramzi@portfolio:~$</span> (Amman · UTC+3).<br/>
+          Click any quick-command chip above or type <span class="text-emerald-300">help</span>.
+        </div>
+      </div>
+
+      <form onsubmit="handleCLISubmit(event)" class="px-4 py-3 bg-[#151A23] border-t border-white/10 flex items-center gap-2">
+        <span class="text-emerald-400 font-bold shrink-0">ramzi@portfolio:~$</span>
+        <input id="cli-input" type="text" autocomplete="off" spellcheck="false" placeholder="whoami, pentest, ai-gov, spectergrid, compass, certs, volunteer, contact..." class="w-full bg-transparent text-white focus:outline-none" />
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden Mailto Trigger -->
+  <a id="hidden-mailto-trigger" href="mailto:ramzi.azar3@gmail.com" target="_top" class="hidden">Send</a>
+
+  <!-- Custom Toast Notification Stack -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SELF-CONTAINED JAVASCRIPT ENGINE                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    /* ---------------------------------------------------------------------
+     * 1. INSTANT (<1ms) LIGHT / DARK MODE SWITCHER
+     * --------------------------------------------------------------------- */
+    function toggleMode() {
+      const html = document.documentElement;
+      const cur = html.getAttribute('data-mode') || 'light';
+      const next = cur === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-mode', next);
+
+      document.getElementById('mode-toggle-icon').textContent = next === 'dark' ? '☀️' : '🌙';
+      document.getElementById('mode-toggle-label').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+      showToast(next === 'dark' ? 'Switched to Midnight Obsidian Dark Mode' : 'Switched to Archival Paper Light Mode');
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('mobile-nav').classList.toggle('hidden');
+    }
+
+    /* ---------------------------------------------------------------------
+     * 2. LIVE AMMAN UTC+3 CLOCK
+     * --------------------------------------------------------------------- */
+    function updateAmmanClock() {
+      try {
+        const str = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Amman',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).format(new Date());
+        const txt = `Amman · ${str} UTC+3`;
+        const a = document.getElementById('amman-clock');
+        const b = document.getElementById('amman-clock-mobile');
+        if (a) a.textContent = txt;
+        if (b) b.textContent = txt;
+      } catch (e) {}
+    }
+    setInterval(updateAmmanClock, 1000);
+    updateAmmanClock();
+
+    /* ---------------------------------------------------------------------
+     * 3. TOAST & CLIPBOARD HELPERS (ZERO ALERT/CONFIRM)
+     * --------------------------------------------------------------------- */
+    function showToast(msg) {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-xl bg-[#15171A] text-[#F7F4EE] border border-[#B57B14] shadow-xl font-mono text-xs flex items-center gap-2 transition-all duration-300';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#2DD4BF]"></span><span>${msg}</span>`;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function copyToClipboard(text, label) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`Copied ${label} to clipboard`);
+      } catch (e) {
+        showToast(`${label}: ${text}`);
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+     * 4. SPECTERGRID 8-LAB CYBER RANGE + WEBCRYPTO SHA-256 AUDIT LEDGER
+     * --------------------------------------------------------------------- */
+    const specterLabs = [
+      { id: '01', name: 'ARP MITM', heading: '01 · ARP MITM (Layer-2 Cache Poisoning)', originIp: '192.168.1.44', vec: 'Gratuitous ARP Spoof', target: 'VLAN Gateway', targetIp: '192.168.1.1', badOut: 'L2 Frames Intercepted', ctrl: 'Dynamic ARP Inspection', siem: 'WAZUH_ARP_104', atkDesc: 'Broadcasts unsolicited ARP replies poisoning host ARP caches inside an isolated RFC1918 lab subnet to intercept cleartext traffic.', defDesc: 'Switch-level Dynamic ARP Inspection (DAI) + DHCP Snooping drops forged ARP bindings and triggers incident alert WAZUH_ARP_104.' },
+      { id: '02', name: 'SQL Injection', heading: '02 · SQL Injection (Auth Bypass & Union Dump)', originIp: '10.0.12.19', vec: "' UNION SELECT ...", target: 'SQL Auth Store', targetIp: '10.0.14.22:5432', badOut: 'Records Exfiltrated', ctrl: 'Parameterized Queries', siem: 'SPLUNK_SQLI_208', atkDesc: 'Exploits unsanitized string concatenation in login/search queries to bypass authentication and enumerate sensitive schema rows.', defDesc: 'Prepared statements / bound parameters strictly separate SQL structure from user input while WAF + SIEM rules isolate anomalies.' },
+      { id: '03', name: 'Stored XSS', heading: '03 · Stored XSS (Persistent Session Takeover)', originIp: '192.168.1.77', vec: '<svg onload=fetch()>', target: 'Web App DOM', targetIp: '10.0.20.8:443', badOut: 'Admin DOM Compromised', ctrl: 'Nonce CSP + Encoding', siem: 'QRADAR_XSS_311', atkDesc: 'Injects a persistent JavaScript payload into stored profile metadata to execute unauthorized actions inside victim browser contexts.', defDesc: 'Context-aware output encoding, strict nonce-based Content-Security-Policy (CSP), and HttpOnly session cookies block payload execution.' },
+      { id: '04', name: 'DDoS SYN Flood', heading: '04 · DDoS SYN Flood (TCP Backlog Exhaustion)', originIp: '10.0.99.0/24', vec: 'Half-Open SYN Flood', target: 'TLS Edge Proxy', targetIp: '10.0.10.5:443', badOut: 'SYN Queue Saturated', ctrl: 'SYN Cookies + RateCap', siem: 'SNORT_SYN_402', atkDesc: 'Floods high-velocity TCP SYN segments without completing 3-way handshakes to exhaust kernel half-open connection tables.', defDesc: 'Stateless TCP SYN cookies and Snort IPS per-source rate limiting preserve listener availability under volumetric burst.' },
+      { id: '05', name: 'Password Cracking', heading: '05 · Password Cracking (AD Hash Audit)', originIp: '192.168.1.52', vec: 'Ruleset Mutation Audit', target: 'AD Hash Dump', targetIp: '10.0.14.10 (DC01)', badOut: 'Weak Hashes Recovered', ctrl: 'Argon2id + Phish-MFA', siem: 'AD_AUDIT_4625', atkDesc: 'Audits weak or unsalted password digests parsed from lab Active Directory exports using wordlist + rule-based mutations.', defDesc: 'Enforces memory-hard Argon2id/bcrypt hashing, fine-grained AD password policies, and FIDO2 phishing-resistant MFA.' },
+      { id: '06', name: 'Ransomware Sim', heading: '06 · Ransomware Sim (Controlled Canary I/O)', originIp: '192.168.1.90', vec: 'High-Entropy Mutator', target: 'SMB Sandbox', targetIp: '10.0.30.15:445', badOut: 'Sandbox Files Locked', ctrl: 'EDR Canary + Airgap', siem: 'EDR_ENTROPY_609', atkDesc: 'Safely emulates rapid file-encryption entropy spikes inside an isolated disposable folder guarded by ScopeGuard.', defDesc: 'EDR canary tripwires terminate the offending process tree & quarantine the host NIC while immutable backups guarantee recovery.' },
+      { id: '07', name: 'Command Injection', heading: '07 · Command Injection (OS Shell Breakout)', originIp: '10.0.12.31', vec: '; id && uname -a', target: 'Diagnostic API', targetIp: '10.0.20.14:8080', badOut: 'Subshell Executed', ctrl: 'Execve Array + Regex', siem: 'EDR_PROC_714', atkDesc: 'Chains shell metacharacters into an unvalidated network diagnostic parameter invoking a system shell subprocess.', defDesc: 'Eliminates shell=True in favor of strict argument arrays, input allowlisting, and EDR child-process spawn blocking.' },
+      { id: '08', name: 'Session Hijacking', heading: '08 · Session Hijacking (Token Replay Attack)', originIp: '192.168.1.63', vec: 'Captured Bearer Token', target: 'Auth Broker', targetIp: '10.0.20.9:443', badOut: 'Session Impersonated', ctrl: 'Token Binding + HSTS', siem: 'SIEM_TOKEN_820', atkDesc: 'Replays an unrotated session cookie lacking Secure/SameSite protections from an unauthorized host fingerprint.', defDesc: 'Enforces post-auth token rotation, HSTS/TLS-only transport, HttpOnly+SameSite=Strict flags, and IP/ASN drift revocation.' }
+    ];
+
+    let sgIdx = 1; // Default to 02 SQL Injection for instant pentest clarity
+    let sgMode = 'attack';
+    let sgPrevHash = '0000000000000000000000000000000000000000000000000000000000000000';
+    let sgBlockCount = 0;
+
+    async function sha256Hex(input) {
+      if (window.crypto && window.crypto.subtle) {
+        const bytes = new TextEncoder().encode(input);
+        const buf = await window.crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      let h = 0x811c9dc5;
+      for (let i = 0; i < input.length; i++) {
+        h ^= input.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+      }
+      return (h >>> 0).toString(16).padStart(8, '0').repeat(8);
+    }
+
+    async function appendAuditBlock(eventTag, scopeFlow, statusLabel) {
+      sgBlockCount += 1;
+      const ts = new Date().toISOString();
+      const raw = `BLK_${sgBlockCount}|${ts}|${eventTag}|${scopeFlow}|${statusLabel}|PREV_${sgPrevHash}`;
+      const hash = await sha256Hex(raw);
+
+      const stream = document.getElementById('sg-audit-stream');
+      const tone = statusLabel.includes('MITIGATED') || statusLabel.includes('ARMED')
+        ? 'text-emerald-400'
+        : (statusLabel.includes('DENY') ? 'text-amber-300' : 'text-rose-400');
+
+      const div = document.createElement('div');
+      div.className = 'p-2 rounded-lg bg-white/[0.03] border border-white/10 space-y-0.5';
+      div.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-slate-300">[Block #${String(sgBlockCount).padStart(2, '0')}] <strong>${eventTag}</strong> · ${scopeFlow}</span>
+          <span class="font-bold ${tone}">${statusLabel}</span>
+        </div>
+        <div class="text-[10px] text-slate-500">
+          prev: <span class="text-slate-400">${sgPrevHash.slice(0, 14)}…</span> → sha256: <span class="text-emerald-300">${hash.slice(0, 22)}…</span>
+        </div>
+      `;
+      stream.prepend(div);
+      sgPrevHash = hash;
+    }
+
+    function renderSpecterList() {
+      document.getElementById('specter-lab-list').innerHTML = specterLabs.map((lab, i) => {
+        const active = i === sgIdx;
+        return `
+          <button type="button" onclick="selectSpecterLab(${i})" class="text-left px-3 py-2.5 rounded-xl font-mono text-xs transition-all flex items-center justify-between border ${
+            active
+              ? 'bg-[var(--crimson-soft)] border-[var(--crimson-border)] text-[var(--text-primary)] font-bold'
+              : 'arch-surface text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
+          }">
+            <span class="truncate"><span class="text-[var(--crimson)] mr-1.5">${lab.id}</span>${lab.name}</span>
+            <span class="text-[10px] text-[var(--text-muted)]">${active ? 'ACTIVE' : '→'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSpecterStage() {
+      const lab = specterLabs[sgIdx];
+      const def = sgMode === 'defense';
+
+      document.getElementById('specter-lab-heading').textContent = lab.heading;
+      document.getElementById('sg-origin-ip').textContent = lab.originIp;
+      document.getElementById('sg-origin-vec').textContent = lab.vec;
+      document.getElementById('sg-target-title').textContent = lab.target;
+      document.getElementById('sg-target-ip').textContent = lab.targetIp;
+      document.getElementById('sg-siem-tag').textContent = lab.siem;
+      document.getElementById('sg-desc-attack').textContent = lab.atkDesc;
+      document.getElementById('sg-desc-defense').textContent = lab.defDesc;
+
+      const btnAtk = document.getElementById('sg-btn-attack');
+      const btnDef = document.getElementById('sg-btn-defense');
+      if (!def) {
+        btnAtk.className = 'px-3 py-1.5 rounded-lg font-semibold bg-[var(--crimson-soft)] text-[var(--crimson)] border border-[var(--crimson-border)] transition-all';
+        btnDef.className = 'px-3 py-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-all';
+      } else {
+        btnAtk.className = 'px-3 py-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-all';
+        btnDef.className = 'px-3 py-1.5 rounded-lg font-semibold bg-[var(--teal-soft)] text-[var(--teal)] border border-[var(--teal-border)] transition-all';
+      }
+
+      const ind = document.getElementById('sg-state-indicator');
+      ind.textContent = def ? '● DEFENSIVE CONTROL VERIFIED' : '● OFFENSIVE EXPLOIT ACTIVE';
+      ind.className = def ? 'font-bold text-[var(--teal)]' : 'font-bold text-[var(--crimson)]';
+
+      const col = def ? '#0F766E' : '#BE123C';
+      document.getElementById('sg-line-1').setAttribute('stroke', col);
+      document.getElementById('sg-line-2').setAttribute('stroke', col);
+      document.getElementById('sg-gate-rect').setAttribute('stroke', col);
+
+      const gate = document.getElementById('sg-gate-status');
+      gate.textContent = def ? `GUARD: ${lab.ctrl}` : 'RFC1918 Scope Allowed';
+      gate.setAttribute('fill', col);
+
+      document.getElementById('sg-gate-sub').textContent = def ? 'Exploit Blocked & Logged ✓' : 'Switch to Mitigation →';
+
+      const out = document.getElementById('sg-target-outcome');
+      out.textContent = def ? 'Target Hardened ✓' : lab.badOut;
+      out.setAttribute('fill', col);
+    }
+
+    function selectSpecterLab(i) {
+      sgIdx = i;
+      renderSpecterList();
+      renderSpecterStage();
+      executeSpecterAuditBlock(false);
+    }
+
+    function setSpecterMode(m) {
+      sgMode = m;
+      renderSpecterStage();
+      executeSpecterAuditBlock(false);
+    }
+
+    async function executeSpecterAuditBlock(showMsg = true) {
+      const lab = specterLabs[sgIdx];
+      const verdict = sgMode === 'defense' ? `MITIGATED (${lab.ctrl})` : 'EXPLOIT_CHAIN_SIMULATED';
+      await appendAuditBlock(`LAB_${lab.id}_${lab.name.toUpperCase()}`, `${lab.originIp} -> ${lab.targetIp}`, verdict);
+      if (showMsg) showToast(`Logged SHA-256 Audit Block #${sgBlockCount} (${lab.name})`);
+    }
+
+    async function testScopeGuardReject() {
+      await appendAuditBlock('SCOPEGUARD_ENFORCER', '192.168.1.44 -> 8.8.8.8 (External Public IP)', 'SCOPEGUARD_DENY_NON_RFC1918');
+      showToast('ScopeGuard blocked out-of-scope public IP 8.8.8.8');
+    }
+
+    /* ---------------------------------------------------------------------
+     * 5. OFFENSIVE CTF PACKET & CRYPTO DECODER
+     * --------------------------------------------------------------------- */
+    // Plaintext: "FLAG{PURPLE_TEAM_AND_AI_GOV}" XORed with 0x2A (42)
+    const ctfFlagPlain = 'FLAG{PURPLE_TEAM_AND_AI_GOV}';
+    const ctfCipher = Array.from(ctfFlagPlain).map(ch => ch.charCodeAt(0) ^ 42);
+
+    function updateCtfInspector() {
+      const key = Number(document.getElementById('ctf-key-select').value);
+      const box = document.getElementById('ctf-hex-box');
+      const msg = document.getElementById('ctf-status-msg');
+
+      if (key === 0) {
+        box.textContent = ctfCipher.map(b => b.toString(16).padStart(2, '0')).join(' ');
+        msg.textContent = '28-byte captured payload · Test XOR key 0x2A or click Auto-Crack.';
+      } else if (key === 42) {
+        const plain = ctfCipher.map(b => String.fromCharCode(b ^ 42)).join('');
+        box.innerHTML = `<span class="text-emerald-400 font-bold">${plain}</span>`;
+        msg.textContent = '✓ Single-byte XOR key 0x2A verified — cleartext flag extracted.';
+      } else {
+        const bad = ctfCipher.map(b => {
+          const c = b ^ key;
+          return (c >= 33 && c <= 126) ? String.fromCharCode(c) : '·';
+        }).join('');
+        box.innerHTML = `<span class="text-amber-300">${bad}</span>`;
+        msg.textContent = 'High-entropy mismatch on 0x13 — brute-force next key candidate.';
+      }
+    }
+
+    function quickSolveCtf() {
+      document.getElementById('ctf-key-select').value = '42';
+      updateCtfInspector();
+      showToast('Cracked XOR key 0x2A → FLAG{PURPLE_TEAM_AND_AI_GOV}');
+    }
+
+    /* ---------------------------------------------------------------------
+     * 6. DATA PRIVACY COMPASS (DUAL-LAW & AI WIZARD + RADAR + 72H BREACH)
+     * --------------------------------------------------------------------- */
+    function setCompassTab(tab) {
+      ['wizard', 'radar', 'breach'].forEach(t => {
+        document.getElementById(`compass-panel-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`compass-tab-${t}`).className = t === tab
+          ? 'px-3 py-2 rounded-lg font-semibold transition-all bg-[var(--bg-elevated)] text-[var(--gold)] shadow-sm border arch-border'
+          : 'px-3 py-2 rounded-lg transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]';
+      });
+    }
+
+    function evaluatePrivacyCompassWizard() {
+      const scope = document.getElementById('pc-wiz-scope').value;
+      const dt = document.getElementById('pc-wiz-data').value;
+      const wf = document.getElementById('pc-wiz-workflow').value;
+
+      let headline = '', bannerCls = '', gdpr = '', pdpl = '', fix = '';
+
+      if (wf === 'ai_llm') {
+        headline = 'HIGH-PRIORITY AI / LLM GOVERNANCE GATE — PRE-LAUNCH DPIA, ZERO-TRAINING DPA & CROSS-BORDER GPU RULES';
+        bannerCls = 'bg-[var(--crimson-soft)] text-[var(--crimson)] border-[var(--crimson-border)]';
+        gdpr = 'Triggers pre-launch Art. 35 DPIA, Art. 28 enterprise DPA strictly prohibiting vendor model training on prompts, Art. 22 human-in-the-loop review if outputs significantly affect users, and Chapter V EU SCCs / DPF for non-EEA GPU inference clusters.' +
+          (dt === 'biometric' ? ' Art. 9 Special Category biometric/health data requires an explicit Art. 9(2) condition!' : '');
+        pdpl = 'PDPL Art. 29 Cross-Border Transfer Alert: Every identifiable prompt sent to foreign GPU inference servers is a cross-border export requiring unmodified SDAIA Saudi SCCs + a formal Transfer Risk Assessment (EU SCCs do NOT satisfy Saudi law!).' +
+          (dt === 'credit' || dt === 'biometric'
+            ? ' CRITICAL KSA TRAP: Credit/Financial & Biometric/Health records are SENSITIVE DATA under PDPL Art. 1—Legitimate Interest is strictly forbidden!'
+            : ' Billing/ticket details in Arabic or English also require clear Arabic transparency notices.');
+        fix = 'Deploy an automated PII-masking proxy in front of the LLM API (redacting names, phones, National IDs/Iqamas, IBANs, and credit fields via Informatica discovery rules before prompts leave your boundary), sign a zero-training DPA, complete an AI DPIA, and execute SDAIA Saudi SCCs + EU SCCs (or host inference in-Kingdom / in-EEA).';
+      } else if (wf === 'fraud') {
+        gdpr = 'Permitted under Art. 6(1)(f) Legitimate Interests (Recital 47 recognizes fraud prevention) with a documented 3-step LIA and Art. 22 human contestability—note Credit data is standard personal data under GDPR (unless Art. 9 Biometrics/Health are used).';
+        if (dt === 'credit' || dt === 'biometric') {
+          if (scope === 'eu' && dt === 'credit') {
+            headline = 'LAWFUL IN EU GDPR WITH 3-STEP LIA & ART. 22 SAFEGUARDS (CREDIT = STANDARD DATA IN EU)';
+            bannerCls = 'bg-[var(--teal-soft)] text-[var(--teal)] border-[var(--teal-border)]';
+          } else {
+            headline = 'FAMOUS SAUDI PDPL TRAP — CREDIT & BIOMETRIC DATA = SENSITIVE DATA (LEGITIMATE INTEREST BANNED!)';
+            bannerCls = 'bg-[var(--crimson-soft)] text-[var(--crimson)] border-[var(--crimson-border)]';
+          }
+          pdpl = 'KSA TRAP #1 (PDPL Art. 1 & Art. 6): Unlike GDPR, Saudi PDPL classifies Credit / Financial Data (as well as Health, Biometric & Criminal data) as SENSITIVE DATA—and Art. 6 strictly PROHIBITS relying on Legitimate Interests for any Sensitive Data!';
+          fix = 'Never rely on Legitimate Interests for Saudi credit, financial, or biometric fraud scoring. Anchor KSA workflows in Explicit Consent (Art. 5), SAMA/statutory legal mandate, or Contractual Necessity (Art. 6(2)), and enforce SAMA in-Kingdom financial residency.';
+        } else {
+          headline = 'LAWFUL NON-SENSITIVE FRAUD TELEMETRY (WITH DOCUMENTED BALANCING TEST)';
+          bannerCls = 'bg-[var(--teal-soft)] text-[var(--teal)] border-[var(--teal-border)]';
+          pdpl = 'Valid under amended Saudi PDPL Art. 6(4) Legitimate Interests strictly because only non-sensitive contact/session telemetry is evaluated without prejudicing data subject rights.';
+          fix = 'Maintain a combined GDPR LIA + PDPL Art. 6(4) balancing assessment and disclose anti-fraud security telemetry in bilingual Arabic/English Privacy Notices.';
+        }
+      } else if (wf === 'marketing') {
+        if (dt === 'credit' || dt === 'biometric') {
+          headline = 'PROHIBITED — SENSITIVE & CREDIT DATA CANNOT BE USED FOR MARKETING TARGETING';
+          bannerCls = 'bg-[var(--crimson-soft)] text-[var(--crimson)] border-[var(--crimson-border)]';
+          gdpr = 'Targeting promotions using Art. 9 Health/Biometric attributes demands explicit Art. 9(2)(a) opt-in and invites severe DPA enforcement.';
+          pdpl = 'STRICTLY BANNED (PDPL Art. 26 & IR Art. 29): Direct marketing requires explicit prior consent, and Sensitive Data (including Credit/Financial tiers!) may NEVER be used for promotional segmentation.';
+          fix = 'Strip all Credit, Financial, Health, and Biometric tags from marketing audiences via Informatica governance rules; restrict opt-in campaigns to standard contact fields.';
+        } else {
+          headline = 'EXPLICIT PRIOR OPT-IN REQUIRED — ZERO PRE-TICKED BOXES (PDPL ART. 26 & GDPR RECITAL 32)';
+          bannerCls = 'bg-[var(--gold-soft)] text-[var(--gold)] border-[var(--gold-border)]';
+          gdpr = 'Pre-ticked boxes are illegal (Recital 32). Requires affirmative opt-in (or narrow ePrivacy soft opt-in for similar products) plus unconditional Art. 21 1-click opt-out.';
+          pdpl = 'PDPL Art. 26 mandates explicit, prior, documented consent directly from the recipient (do NOT import EU soft opt-in habits into KSA!), clear sender identity, Arabic disclosure, and 1-tap withdrawal.';
+          fix = 'Serve an unticked bilingual Arabic/English consent checkbox separate from Terms of Service, log consent timestamps, and include a frictionless 1-click opt-out.';
+        }
+      } else {
+        if (dt === 'standard' || dt === 'prompts') {
+          headline = 'LAWFUL CONTRACTUAL EXECUTION — ENFORCE MINIMIZATION & ART. 28 ID-COPY BAN';
+          bannerCls = 'bg-[var(--teal-soft)] text-[var(--teal)] border-[var(--teal-border)]';
+          gdpr = 'Valid under Art. 6(1)(b) Contractual Necessity for essential fulfillment & support records, subject to Art. 5(1)(e) automated retention purges.';
+          pdpl = 'Valid under PDPL Art. 6(2) execution of a prior agreement. Remember Art. 10 direct collection, Arabic notice duties, and Art. 28 ban on photocopying/scanning National IDs or Iqamas!';
+          fix = 'Record workflow in unified RoPA, display Arabic + English notices, forbid reception/delivery scanning of National IDs/Iqamas (Art. 28), and automate post-retention deletion.';
+        } else {
+          headline = 'SENSITIVE DATA MINIMIZATION GATE — EXPLICIT CONSENT & DPIA REQUIRED';
+          bannerCls = 'bg-[var(--gold-soft)] text-[var(--gold)] border-[var(--gold-border)]';
+          gdpr = 'Art. 9 Special Category fields cannot rely on Contractual Necessity alone—requires an Art. 9(2) condition and pre-launch DPIA.';
+          pdpl = 'Sensitive & Credit records require explicit documented consent or statutory mandate, strict encryption/RBAC, and local sector residency checks (SAMA / MoH).';
+          fix = 'Collect sensitive fields only where strictly indispensable to the service, isolate behind explicit consent + encryption, and log inside your DPIA register.';
+        }
+      }
+
+      const banner = document.getElementById('pc-wiz-status-banner');
+      banner.className = `p-3.5 rounded-xl border font-mono text-xs font-bold flex flex-wrap items-center justify-between gap-2 ${bannerCls}`;
+      banner.innerHTML = `<span>${headline}</span><span>SCOPE: ${scope === 'both' ? 'EU + KSA' : scope.toUpperCase()}</span>`;
+
+      let cards = '';
+      if (scope !== 'ksa') {
+        cards += `
+          <div class="p-4 rounded-xl arch-surface border-l-4 border-l-[#2563EB]">
+            <div class="font-mono text-[11px] font-bold text-[#2563EB] mb-1">🇪🇺 EU GDPR RULING</div>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">${gdpr}</p>
+          </div>`;
+      }
+      if (scope !== 'eu') {
+        cards += `
+          <div class="p-4 rounded-xl arch-surface border-l-4 border-l-[#0F766E]">
+            <div class="font-mono text-[11px] font-bold text-[var(--teal)] mb-1">🇸🇦 SAUDI PDPL (SDAIA) RULING</div>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">${pdpl}</p>
+          </div>`;
+      }
+      const grid = document.getElementById('pc-wiz-rulings-grid');
+      grid.className = scope === 'both' ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : 'grid grid-cols-1 gap-4';
+      grid.innerHTML = cards;
+      document.getElementById('pc-wiz-fix').textContent = fix;
+    }
+
+    // Tab 2: 6-Axis Radar
+    const compassAxes = [
+      { label: 'Consent Strictness', short: 'Consent', gdpr: 68, pdpl: 94, note: 'Consent Strictness (GDPR 68 vs PDPL 94): GDPR treats all 6 Art. 6 bases equally; Saudi PDPL makes Consent primary and bans Legitimate Interest on Credit & Sensitive data.' },
+      { label: 'Turnover Fine Ceiling', short: 'Turnover Fines', gdpr: 98, pdpl: 62, note: 'Turnover Fine Ceiling (GDPR 98 vs PDPL 62): GDPR reaches €20M or 4% global annual revenue; PDPL caps administrative fines at SAR 5M per violation (SAR 10M repeat).' },
+      { label: 'Criminal Prison Risk', short: 'Prison Risk', gdpr: 20, pdpl: 95, note: 'Criminal Prison Risk (GDPR 20 vs PDPL 95): PDPL Art. 35 codifies up to 2 YEARS IMPRISONMENT and/or SAR 3M fine for malicious disclosure of Sensitive Data.' },
+      { label: 'Data Sovereignty Rigor', short: 'Sovereignty', gdpr: 76, pdpl: 96, note: 'Data Sovereignty Rigor (GDPR 76 vs PDPL 96): Exports from KSA require SDAIA Saudi SCCs + sovereignty Transfer Risk Assessments + SAMA/NCA/MoH local residency compliance.' },
+      { label: 'DSAR Speed (30+30d vs 1+2mo)', short: 'DSAR Speed', gdpr: 70, pdpl: 90, note: 'DSAR Speed (GDPR 70 vs PDPL 90): PDPL caps maximum response time at 60 days (30+30d) vs GDPR\'s ~90 days (1+2 months)—calibrate global DSAR SLAs to 30 days.' },
+      { label: 'Breach User-Notice Scope', short: 'Breach Notice', gdpr: 65, pdpl: 88, note: 'Breach User-Notice Scope (GDPR 65 vs PDPL 88): Both enforce a 72h regulator clock, but PDPL notifies users whenever a breach may harm data or conflict with rights/interests (broader than GDPR\'s High Risk bar).' }
+    ];
+    let activeAxisIdx = 2;
+
+    function renderCompassRadar() {
+      const cx = 190, cy = 165, R = 108, N = compassAxes.length;
+      const pt = (i, v) => {
+        const a = (Math.PI * 2 * i) / N - Math.PI / 2;
+        const r = (v / 100) * R;
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      };
+
+      const rings = [25, 50, 75, 100].map(lv =>
+        `<polygon points="${compassAxes.map((_, i) => pt(i, lv).join(',')).join(' ')}" fill="none" stroke="var(--border-strong)" stroke-opacity="0.45" stroke-width="1"/>`
+      ).join('');
+
+      const spokes = compassAxes.map((ax, i) => {
+        const [x, y] = pt(i, 100);
+        const [lx, ly] = pt(i, 126);
+        const anc = lx < cx - 12 ? 'end' : (lx > cx + 12 ? 'start' : 'middle');
+        const col = i === activeAxisIdx ? 'var(--gold)' : 'var(--text-primary)';
+        return `
+          <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--border-strong)" stroke-opacity="0.5" stroke-width="1"/>
+          <text onclick="selectAxis(${i})" style="cursor:pointer" x="${lx}" y="${ly + 3}" text-anchor="${anc}" fill="${col}" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="700">${ax.short}</text>
+        `;
+      }).join('');
+
+      const gPts = compassAxes.map((a, i) => pt(i, a.gdpr).join(',')).join(' ');
+      const pPts = compassAxes.map((a, i) => pt(i, a.pdpl).join(',')).join(' ');
+      const dots = compassAxes.map((a, i) => {
+        const [gx, gy] = pt(i, a.gdpr);
+        const [px, py] = pt(i, a.pdpl);
+        const r = i === activeAxisIdx ? 5.5 : 3.8;
+        return `<circle onclick="selectAxis(${i})" style="cursor:pointer" cx="${gx}" cy="${gy}" r="${r}" fill="#2563EB"/><circle onclick="selectAxis(${i})" style="cursor:pointer" cx="${px}" cy="${py}" r="${r}" fill="#0F766E"/>`;
+      }).join('');
+
+      document.getElementById('compass-radar-svg-box').innerHTML = `
+        <svg viewBox="0 0 380 330" class="w-full h-auto select-none">
+          ${rings}${spokes}
+          <polygon points="${gPts}" fill="rgba(37,99,235,0.18)" stroke="#2563EB" stroke-width="2.2"/>
+          <polygon points="${pPts}" fill="rgba(15,118,110,0.18)" stroke="#0F766E" stroke-width="2.2"/>
+          ${dots}
+        </svg>`;
+
+      document.getElementById('compass-radar-bars').innerHTML = compassAxes.map((a, i) => `
+        <button type="button" onclick="selectAxis(${i})" class="w-full text-left p-2.5 rounded-xl border transition-all ${
+          i === activeAxisIdx ? 'bg-[var(--bg-elevated)] border-[var(--gold)] shadow-xs' : 'arch-surface hover:border-[var(--border-strong)]'
+        }">
+          <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+            <span class="text-[var(--text-primary)]">${i + 1}. ${a.label}</span>
+            <span class="font-mono text-[11px]"><span class="text-[#2563EB]">GDPR ${a.gdpr}</span> · <span class="text-[var(--teal)]">PDPL ${a.pdpl}</span></span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="h-1.5 rounded-full bg-[var(--bg-primary)] overflow-hidden"><div class="h-full bg-[#2563EB]" style="width:${a.gdpr}%"></div></div>
+            <div class="h-1.5 rounded-full bg-[var(--bg-primary)] overflow-hidden"><div class="h-full bg-[#0F766E]" style="width:${a.pdpl}%"></div></div>
+          </div>
+        </button>`).join('');
+
+      document.getElementById('compass-radar-takeaway').innerHTML = `
+        <div class="font-mono text-[10px] uppercase font-bold text-[var(--gold)] mb-0.5">EXECUTIVE COMPARISON INSIGHT</div>
+        <div>${compassAxes[activeAxisIdx].note}</div>`;
+    }
+
+    function selectAxis(i) {
+      activeAxisIdx = i;
+      renderCompassRadar();
+    }
+
+    // Tab 3: 72-Hour Breach Triage & Flippable Study Flashcard
+    const compassDeck = [
+      { q: 'Can an enterprise send Saudi customer tickets to a foreign LLM API using only 2021 EU Standard Contractual Clauses (EU SCCs)?', a: 'NO! EU SCCs have zero force under Saudi PDPL. You need unmodified SDAIA Saudi SCCs + a PDPL Transfer Risk Assessment + PII prompt masking (plus SAMA/MoH residency checks).' },
+      { q: 'Which two categories are Sensitive Data under Saudi PDPL Art. 1, even though GDPR treats them outside Art. 9?', a: 'Credit / Financial Data and Criminal / Security Data — meaning Legitimate Interest is strictly prohibited for both in Saudi Arabia!' },
+      { q: 'What does Saudi PDPL Article 28 prohibit at reception desks, hotels, and HR onboarding?', a: 'Scanning or photocopying official IDs (Saudi National ID, Iqama, Passport) unless mandated by Saudi statute or requested by a competent public authority.' }
+    ];
+    let deckIdx = 0;
+    let deckFlipped = false;
+
+    function evaluatePrivacyCompassBreach() {
+      const hrs = Number(document.getElementById('pc-breach-slider').value);
+      const sev = document.getElementById('pc-breach-payload').value;
+      const enc = document.getElementById('pc-breach-enc').value === 'yes';
+
+      document.getElementById('pc-breach-hrs-label').textContent = `${hrs}h / 72h`;
+      const pct = Math.min(100, Math.round((hrs / 72) * 100));
+      const bar = document.getElementById('pc-breach-bar');
+      const st = document.getElementById('pc-breach-clock-status');
+      bar.style.width = `${pct}%`;
+
+      if (hrs <= 48) {
+        bar.style.backgroundColor = '#0F766E';
+        st.className = 'font-bold text-[var(--teal)]';
+        st.textContent = `ON TRACK · ${72 - hrs} Hours Remaining in 72h Statutory Window`;
+      } else if (hrs <= 72) {
+        bar.style.backgroundColor = '#B57B14';
+        st.className = 'font-bold text-[var(--gold)]';
+        st.textContent = `CRITICAL WINDOW · Only ${72 - hrs} Hours Left Before 72h Deadline`;
+      } else {
+        bar.style.backgroundColor = '#BE123C';
+        st.className = 'font-bold text-[var(--crimson)]';
+        st.textContent = `OVERDUE BY ${hrs - 72} HOURS · Document Forensic Delay Justification Immediately`;
+      }
+
+      let gReg = '', gUsr = '', pReg = '', pUsr = '';
+      if (enc) {
+        gReg = 'Likely exempt from DPA notice if AES-256 keys remained uncompromised (record internally under Art. 33(5)).';
+        gUsr = 'Exempt under Art. 34(3)(a) strong-encryption safe harbor.';
+        pReg = 'Verify forensically that ciphertext remained unintelligible with zero risk of harm; otherwise file via SDAIA portal within 72h.';
+        pUsr = 'Not required when forensic evidence confirms zero potential damage or conflict with rights/interests.';
+      } else if (sev === 'moderate') {
+        gReg = 'NOTIFY EU DPA WITHIN 72 HOURS (Art. 33) — leaked names, phones & orders create phishing exposure.';
+        gUsr = 'Generally NOT mandatory under GDPR Art. 34 because "HIGH Risk" bar is not crossed.';
+        pReg = 'NOTIFY SDAIA PORTAL WITHIN 72 HOURS (National Data Governance Platform).';
+        pUsr = 'NOTIFY SAUDI USERS IN ARABIC WITHOUT UNDUE DELAY! PDPL Art. 20 triggers user notice whenever a breach "may damage data or conflict with rights/interests"—a lower threshold than GDPR\'s High Risk!';
+      } else {
+        gReg = 'MANDATORY 72-HOUR EU DPA FILING — severe sensitive/financial/prompt leak.';
+        gUsr = 'MANDATORY DIRECT USER NOTIFICATION without undue delay (Art. 34 High Risk crossed).';
+        pReg = 'MANDATORY 72-HOUR SDAIA FILING (plus check SAMA/NCA sector-specific rapid incident timers!).';
+        pUsr = 'MANDATORY ARABIC USER NOTIFICATION without undue delay detailing breach scope, mitigations, and DPO contact.';
+      }
+
+      document.getElementById('pc-breach-rulings').innerHTML = `
+        <div class="p-4 rounded-xl arch-surface border-l-4 border-l-[#2563EB] space-y-2 text-xs">
+          <div class="font-mono font-bold text-[#2563EB]">🇪🇺 EU GDPR DUTIES (ARTS. 33–34)</div>
+          <div><strong class="text-[var(--text-primary)]">1. EU DPA Regulator:</strong> <span class="text-[var(--text-secondary)]">${gReg}</span></div>
+          <div><strong class="text-[var(--text-primary)]">2. Affected EU Users:</strong> <span class="text-[var(--text-secondary)]">${gUsr}</span></div>
+        </div>
+        <div class="p-4 rounded-xl arch-surface border-l-4 border-l-[#0F766E] space-y-2 text-xs">
+          <div class="font-mono font-bold text-[var(--teal)]">🇸🇦 SAUDI PDPL DUTIES (SDAIA ART. 20)</div>
+          <div><strong class="text-[var(--text-primary)]">1. SDAIA Portal:</strong> <span class="text-[var(--text-secondary)]">${pReg}</span></div>
+          <div><strong class="text-[var(--text-primary)]">2. Affected Saudi Residents:</strong> <span class="text-[var(--text-secondary)]">${pUsr}</span></div>
+        </div>`;
+    }
+
+    function renderDeckCard() {
+      const c = compassDeck[deckIdx];
+      const badge = document.getElementById('pc-fc-badge');
+      const body = document.getElementById('pc-flashcard-body');
+      if (!deckFlipped) {
+        badge.textContent = `FLASHCARD ${deckIdx + 1}/${compassDeck.length} · QUESTION (CLICK TO FLIP)`;
+        badge.className = 'font-mono text-[10px] uppercase tracking-wider text-[var(--gold)] font-bold';
+        body.textContent = c.q;
+      } else {
+        badge.textContent = `FLASHCARD ${deckIdx + 1}/${compassDeck.length} · VERIFIED STATUTORY ANSWER`;
+        badge.className = 'font-mono text-[10px] uppercase tracking-wider text-[var(--teal)] font-bold';
+        body.textContent = c.a;
+      }
+    }
+
+    function flipCompassFlashcard() {
+      deckFlipped = !deckFlipped;
+      renderDeckCard();
+    }
+
+    function nextCompassFlashcard() {
+      deckIdx = (deckIdx + 1) % compassDeck.length;
+      deckFlipped = false;
+      renderDeckCard();
+    }
+
+    /* ---------------------------------------------------------------------
+     * 7. MYMOON v1.0.0 — TRUE PER-MONITOR INDEPENDENT BRIGHTNESS STATE
+     *    Dragging the slider dims ONLY the 1 selected monitor; the other
+     *    monitor retains its own independent brightness (100% Untouched)!
+     * --------------------------------------------------------------------- */
+    let myMoonActive = 2; // Monitor 2 selected by default
+    const myMoonBrightness = { 1: 100, 2: 40 }; // Independent brightness per monitor!
+
+    function renderMyMoonMonitors() {
+      const activeName = myMoonActive === 1 ? 'Monitor 1 — Primary' : 'Monitor 2 — Secondary';
+      document.getElementById('mymoon-active-pill').textContent = `Selected: ${activeName}`;
+      document.getElementById('mymoon-slider-title').textContent = `${activeName} Brightness:`;
+      document.getElementById('mymoon-slider-readout').textContent = `${myMoonBrightness[myMoonActive]}%`;
+      document.getElementById('mymoon-slider').value = myMoonBrightness[myMoonActive];
+
+      [1, 2].forEach(id => {
+        const bVal = myMoonBrightness[id];
+        const isSel = id === myMoonActive;
+        const darkAlpha = ((100 - bVal) / 100) * 0.85;
+
+        document.getElementById(`mymoon-shade-${id}`).style.opacity = darkAlpha.toFixed(2);
+        document.getElementById(`mymoon-pct-${id}`).textContent = `${bVal}%`;
+
+        const bezel = document.getElementById(`mymoon-bezel-${id}`);
+        const tag = document.getElementById(`mymoon-tag-${id}`);
+
+        if (isSel) {
+          bezel.style.borderColor = 'var(--gold)';
+          tag.textContent = '● Selected Target';
+          tag.className = 'font-mono text-[9.5px] font-bold px-2 py-0.5 rounded bg-amber-500 text-slate-950 shadow-xs';
+        } else {
+          bezel.style.borderColor = 'var(--border-strong)';
+          tag.textContent = bVal === 100 ? '100% Untouched' : `${bVal}% (Unchanged)`;
+          tag.className = 'font-mono text-[9.5px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white shadow-xs';
+        }
+      });
+    }
+
+    function selectMyMoonMonitor(id) {
+      myMoonActive = id;
+      renderMyMoonMonitors();
+      const otherId = id === 1 ? 2 : 1;
+      showToast(`Selected Monitor ${id} — Monitor ${otherId} stays unchanged at ${myMoonBrightness[otherId]}%`);
+    }
+
+    function onMyMoonSliderInput(val) {
+      // Mutates ONLY the currently selected monitor's brightness!
+      myMoonBrightness[myMoonActive] = Number(val);
+      renderMyMoonMonitors();
+    }
+
+    function setMyMoonTimer(val) {
+      ['Off', '5m', '15m'].forEach(k => {
+        document.getElementById(`mm-t-${k}`).className = k === val
+          ? 'px-2.5 py-0.5 rounded bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)] font-bold'
+          : 'px-2.5 py-0.5 rounded arch-card';
+      });
+      showToast(`MyMoon inactivity timer set to ${val}`);
+    }
+
+    /* ---------------------------------------------------------------------
+     * 8. STAR-FORGER-QR — LIVE MULTI-GRADIENT VECTOR SVG GENERATOR
+     * --------------------------------------------------------------------- */
+    let sfShape = 'dots';
+    let sfGrad = 'gold';
+    const sfPalettes = {
+      gold: ['#F59E0B', '#B57B14', '#D97706'],
+      emerald: ['#2DD4BF', '#10B981', '#0F766E'],
+      crimson: ['#FB7185', '#E11D48', '#F59E0B']
+    };
+
+    function setStarForgerGrad(g) {
+      sfGrad = g;
+      ['gold', 'emerald', 'crimson'].forEach(k => {
+        document.getElementById(`sf-grad-${k}`).className = k === g
+          ? 'px-2.5 py-1 rounded-lg bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)] font-bold'
+          : 'px-2.5 py-1 rounded-lg arch-card';
+      });
+      renderStarForgerQR();
+    }
+
+    function setStarForgerShape(s) {
+      sfShape = s;
+      ['dots', 'diamonds', 'squares'].forEach(k => {
+        document.getElementById(`sf-shape-${k}`).className = k === s
+          ? 'px-2.5 py-1 rounded-lg bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)] font-bold'
+          : 'px-2.5 py-1 rounded-lg arch-card';
+      });
+      renderStarForgerQR();
+    }
+
+    function renderStarForgerQR() {
+      const text = (document.getElementById('sf-qr-input').value || 'https://www.linkedin.com/in/ramziiazar/').trim();
+      const [c1, c2, c3] = sfPalettes[sfGrad];
+      const N = 21, cell = 10;
+
+      let seed = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        seed ^= text.charCodeAt(i);
+        seed = Math.imul(seed, 16777619);
+      }
+
+      const isFinder = (r, c) => (r < 8 && c < 8) || (r < 8 && c >= N - 8) || (r >= N - 8 && c < 8);
+      let shapes = '';
+
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (isFinder(r, c)) continue;
+          const on = (r === 6 || c === 6)
+            ? ((r + c) % 2 === 0)
+            : (((Math.imul(seed ^ (r * 41 + c * 97 + text.charCodeAt((r + c) % text.length)), 2654435761) >>> 0) % 11) < 6);
+          if (!on) continue;
+
+          const cx = c * cell + 5, cy = r * cell + 5;
+          if (sfShape === 'dots') shapes += `<circle cx="${cx}" cy="${cy}" r="4.1"/>`;
+          else if (sfShape === 'diamonds') shapes += `<polygon points="${cx},${cy - 4.6} ${cx + 4.6},${cy} ${cx},${cy + 4.6} ${cx - 4.6},${cy}"/>`;
+          else shapes += `<rect x="${c * cell + 1}" y="${r * cell + 1}" width="8" height="8" rx="1.5"/>`;
+        }
+      }
+
+      const finder = (ox, oy) => `
+        <rect x="${ox + 4}" y="${oy + 4}" width="62" height="62" rx="12" fill="none" stroke="url(#sfG)" stroke-width="8"/>
+        <rect x="${ox + 20}" y="${oy + 20}" width="30" height="30" rx="6" fill="url(#sfG)"/>`;
+
+      document.getElementById('sf-qr-svg').innerHTML = `
+        <defs>
+          <linearGradient id="sfG" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="55%" stop-color="${c2}"/>
+            <stop offset="100%" stop-color="${c3}"/>
+          </linearGradient>
+        </defs>
+        ${finder(0, 0)}${finder(140, 0)}${finder(0, 140)}
+        <g fill="url(#sfG)">${shapes}</g>`;
+    }
+
+    /* ---------------------------------------------------------------------
+     * 9. SKILLS ROLE-LENS & CERTIFICATIONS VAULT
+     * --------------------------------------------------------------------- */
+    function setSkillLens(lens) {
+      document.querySelectorAll('.skill-lens-btn').forEach(btn => {
+        const active = btn.getAttribute('data-skilllens') === lens;
+        btn.className = active
+          ? 'skill-lens-btn px-3.5 py-2 rounded-xl font-semibold btn-gold transition-all shadow-xs'
+          : 'skill-lens-btn px-3.5 py-2 rounded-xl arch-card hover:border-[var(--gold)] transition-all';
+      });
+
+      document.querySelectorAll('.skill-domain-card').forEach(card => {
+        const match = lens === 'all' || card.getAttribute('data-skillcard') === lens;
+        card.style.opacity = match ? '1' : '0.32';
+        card.style.transform = match ? 'scale(1)' : 'scale(0.985)';
+        card.style.borderColor = (lens !== 'all' && match) ? 'var(--gold)' : 'var(--border-hairline)';
+      });
+    }
+
+    const certsVault = [
+      // Earned Core
+      { name: 'Certified in Cybersecurity (ISC2-CC)', org: 'ISC2', cat: 'core', badge: 'Earned Core' },
+      { name: 'Jr Penetration Tester', org: 'TryHackMe', cat: 'core', badge: 'Earned Core' },
+      { name: 'Google Cybersecurity Certificate', org: 'Google', cat: 'core', badge: 'Earned Core' },
+      { name: 'AWS Academy Cloud Security', org: 'Amazon Web Services', cat: 'core', badge: 'Earned Core' },
+      { name: 'IBM Cybersecurity Analyst', org: 'IBM', cat: 'core', badge: 'Earned Core' },
+      { name: 'Microsoft Cybersecurity', org: 'Microsoft', cat: 'core', badge: 'Earned Core' },
+
+      // Active Roadmap (2026-2027)
+      { name: 'EC-Council Certified Ethical Hacker (CEH)', org: 'EC-Council · 2026–2027 Target', cat: 'roadmap', badge: 'Pursuing' },
+      { name: 'TryHackMe PT1 (Penetration Tester Level 1)', org: 'TryHackMe · 2026–2027 Target', cat: 'roadmap', badge: 'Pursuing' },
+      { name: 'IAPP CIPP/E (Certified Information Privacy Professional / Europe)', org: 'IAPP · 2026–2027 Target', cat: 'roadmap', badge: 'Pursuing' },
+      { name: 'Cisco CCNA (200-301)', org: 'Cisco · 2026–2027 Target', cat: 'roadmap', badge: 'Pursuing' },
+
+      // Specialized Audit, Networking & Cloud
+      { name: 'Cisco Junior Cybersecurity Analyst Career Path', org: 'Cisco', cat: 'specialized', badge: 'Career Path' },
+      { name: 'One-Audit Bootcamp', org: 'Security & Compliance Audit', cat: 'specialized', badge: 'Audit' },
+      { name: 'Advent of Cyber 2025 & Web Fundamentals', org: 'TryHackMe', cat: 'specialized', badge: 'Offensive Labs' },
+      { name: 'CCNA Academic Series (3 Modules: Intro, SRWE, ENSA)', org: 'Cisco Networking Academy', cat: 'specialized', badge: '3 Modules' },
+      { name: 'Cisco Network Defense, Endpoint Security & Cyber Threat Management', org: 'Cisco', cat: 'specialized', badge: 'Defense Suite' },
+      { name: 'Kennesaw State University Cybersecurity Specialization', org: 'Kennesaw State University', cat: 'specialized', badge: 'Specialization' },
+      { name: 'AWS Academy Cloud Foundations', org: 'Amazon Web Services', cat: 'specialized', badge: 'Cloud' },
+      { name: 'Microsoft Python Development', org: 'Microsoft', cat: 'specialized', badge: 'Python' }
+    ];
+
+    function filterCerts(cat) {
+      document.querySelectorAll('.cert-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-certtab') === cat;
+        btn.className = active
+          ? 'cert-tab-btn px-3 py-1.5 rounded-lg font-semibold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)]'
+          : 'cert-tab-btn px-3 py-1.5 rounded-lg arch-surface hover:border-[var(--border-strong)]';
+      });
+
+      const items = cat === 'all' ? certsVault : certsVault.filter(c => c.cat === cat);
+      document.getElementById('certs-grid').innerHTML = items.map(c => {
+        const cls = c.cat === 'core'
+          ? 'bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold-border)]'
+          : (c.cat === 'roadmap'
+            ? 'bg-[var(--crimson-soft)] text-[var(--crimson)] border border-[var(--crimson-border)]'
+            : 'arch-card text-[var(--text-muted)]');
+        return `
+          <div class="p-4 rounded-xl arch-surface flex flex-col justify-between">
+            <div>
+              <span class="inline-block font-mono text-[10px] font-bold px-2 py-0.5 rounded mb-2 ${cls}">${c.badge}</span>
+              <div class="font-semibold text-xs sm:text-sm text-[var(--text-primary)] leading-snug">${c.name}</div>
+            </div>
+            <div class="mt-3 pt-2 border-t arch-border font-mono text-[11px] text-[var(--text-muted)]">${c.org}</div>
+          </div>`;
+      }).join('');
+    }
+
+    /* ---------------------------------------------------------------------
+     * 10. PREPARE TAILORED INQUIRY -> ramzi.azar3@gmail.com
+     * --------------------------------------------------------------------- */
+    const trackTemplates = {
+      'Data Privacy, AI Governance & GRC Role': 'Hello Ramzi,\n\nWe reviewed your portfolio and Data Privacy Compass suite, and would like to discuss a Data Privacy, AI Governance & GRC role involving GDPR/PDPL compliance, AI/LLM DPIAs, and Informatica data governance.\n\nRole & Location / Relocation details: \nAvailability for an introductory call: ',
+      'Ethical Hacking, Pentesting & Incident Response Role': 'Hello Ramzi,\n\nYour TryHackMe Jr Penetration Tester background, SpecterGrid 8-lab cyber range, CEH/PT1 track, and Central Bank of Jordan Incident Response experience stood out to our team. We would love to speak with you regarding an Ethical Hacking / Offensive Security & IR opportunity.\n\nTeam & Location: \nBest time to connect this week: ',
+      'Hybrid Security & Privacy Consulting': 'Hello Ramzi,\n\nWe are looking for a client-facing consultant who bridges AI/Data Privacy governance with hands-on adversarial security testing, and would love to schedule an introductory conversation.\n\nPractice area & location: \nProposed call window: ',
+      'Speaking / Collaboration': 'Hello Ramzi,\n\nReaching out regarding a cybersecurity, AI privacy, or ethical hacking workshop / collaboration.\n\nEvent or project scope: \nTimeline: '
+    };
+
+    function loadInquiryTemplate(notify) {
+      const track = document.getElementById('inq-track').value;
+      document.getElementById('inq-message').value = trackTemplates[track] || '';
+      if (notify) showToast(`Pre-filled template for: ${track}`);
+    }
+
+    function buildMailPayload() {
+      const track = document.getElementById('inq-track').value;
+      const name = document.getElementById('inq-name').value.trim() || 'Recruiter / Hiring Team';
+      const org = document.getElementById('inq-org').value.trim();
+      const email = document.getElementById('inq-email').value.trim() || 'Not provided';
+      const msg = document.getElementById('inq-message').value.trim() || trackTemplates[track];
+      const orgTag = org ? ` (${org})` : '';
+
+      const subject = `[Portfolio Inquiry — ${track}] from ${name}${orgTag}`;
+      const body =
+        `${msg}\n\n` +
+        `--------------------------------------------------\n` +
+        `Track: ${track}\n` +
+        `From: ${name}${orgTag}\n` +
+        `Reply-To: ${email}\n` +
+        `To: ramzi.azar3@gmail.com`;
+      return { subject, body };
+    }
+
+    function sendTailoredInquiry(e) {
+      e.preventDefault();
+      const { subject, body } = buildMailPayload();
+      const href = `mailto:ramzi.azar3@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const a = document.getElementById('hidden-mailto-trigger');
+      a.setAttribute('href', href);
+      a.click();
+      showToast('Launching email client addressed to ramzi.azar3@gmail.com');
+    }
+
+    function openInGmailWeb() {
+      const { subject, body } = buildMailPayload();
+      const url = `https://mail.google.com/mail/?view=cm&fs=1&to=ramzi.azar3@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast('Opened Gmail Web compose addressed to ramzi.azar3@gmail.com');
+    }
+
+    function copyInquiryDraft() {
+      const { subject, body } = buildMailPayload();
+      copyToClipboard(`To: ramzi.azar3@gmail.com\nSubject: ${subject}\n\n${body}`, 'Email & tailored message (ramzi.azar3@gmail.com)');
+    }
+
+    /* ---------------------------------------------------------------------
+     * 11. RECRUITER DRAWER & ⌘K TERMINAL (ramzi@portfolio:~$)
+     * --------------------------------------------------------------------- */
+    function toggleRecruiterDrawer(open) {
+      document.getElementById('recruiter-drawer').classList.toggle('hidden', !open);
+    }
+
+    function printExecutiveSummary() {
+      toggleRecruiterDrawer(false);
+      setTimeout(() => window.print(), 180);
+    }
+
+    function openCLI() {
+      const m = document.getElementById('cli-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setTimeout(() => document.getElementById('cli-input').focus(), 60);
+    }
+
+    function closeCLI() {
+      const m = document.getElementById('cli-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('cli-modal').classList.contains('hidden') ? openCLI() : closeCLI();
+      } else if (e.key === 'Escape') {
+        closeCLI();
+        toggleRecruiterDrawer(false);
+      }
+    });
+
+    function handleCLISubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('cli-input');
+      const v = inp.value.trim();
+      if (!v) return;
+      inp.value = '';
+      runCLICommand(v);
+    }
+
+    function runCLICommand(raw) {
+      const cmd = raw.toLowerCase().trim();
+      const out = document.getElementById('cli-output');
+
+      if (cmd === 'clear') {
+        out.innerHTML = '<div class="text-slate-500">Terminal cleared. Type <span class="text-amber-300">help</span> for commands.</div>';
+        return;
+      }
+
+      let res = '';
+      switch (cmd) {
+        case 'help':
+          res = `
+            <div class="text-slate-300 space-y-1">
+              <div class="text-amber-300 font-bold">Available Commands:</div>
+              <div><span class="text-emerald-300 w-28 inline-block">whoami</span> — Executive summary &amp; dual tracks</div>
+              <div><span class="text-rose-300 w-28 inline-block">pentest</span> — Ethical Hacking, CTF &amp; Incident Response profile</div>
+              <div><span class="text-amber-300 w-28 inline-block">ai-gov</span> — Generative AI / LLM Privacy &amp; Informatica hygiene</div>
+              <div><span class="text-rose-300 w-28 inline-block">spectergrid</span> — 8-lab Python visual cyber range &amp; ScopeGuard</div>
+              <div><span class="text-emerald-300 w-28 inline-block">compass</span> — Data Privacy Compass (GDPR, Saudi PDPL &amp; AI suite)</div>
+              <div><span class="text-sky-300 w-28 inline-block">certs</span> — Earned badges &amp; CEH / PT1 / CIPP/E / CCNA roadmap</div>
+              <div><span class="text-amber-300 w-28 inline-block">volunteer</span> — Rosary Youth Conference (R.A. engraved pen), MUN &amp; JREDS</div>
+              <div><span class="text-emerald-300 w-28 inline-block">contact</span> — Direct email, phone &amp; relocation readiness</div>
+            </div>`;
+          break;
+        case 'whoami':
+          res = `<div class="text-slate-200"><strong class="text-amber-300">Ramzi Azar</strong> — ISC2-CC &amp; TryHackMe Jr Penetration Tester · B.Sc. Cybersecurity (PSUT, Jan 2026, Very Good).<br/>Track 01: Data Privacy, AI Governance &amp; GRC · Track 02: Ethical Hacking, Offensive Security &amp; Incident Response.</div>`;
+          break;
+        case 'pentest':
+          res = `<div class="text-slate-200"><strong class="text-rose-300">Ethical Hacking &amp; Incident Response:</strong> TryHackMe Jr Penetration Tester (pursuing EC-Council CEH &amp; PT1). Hands-on web/network exploitation (SQLi, Stored XSS, Command Injection, Session Hijacking, ARP MITM), <code class="text-emerald-300">pwntools</code> &amp; crypto CTFs, plus Central Bank of Jordan Cyber Incident Response rotations.</div>`;
+          break;
+        case 'ai-gov':
+          res = `<div class="text-slate-200"><strong class="text-amber-300">AI Governance &amp; LLM Data Protection:</strong> Pre-launch AI/LLM DPIAs, GDPR Art. 22 automated decision safeguards, EU SCCs &amp; SDAIA Saudi SCCs for foreign GPU inference, PII-masking proxy controls, and Informatica sensitive-data discovery at Devoteam.</div>`;
+          break;
+        case 'spectergrid':
+          res = `<div class="text-slate-200"><strong class="text-rose-300">SpecterGrid</strong> (<a href="https://github.com/RoryVII/SpecterGrid" target="_blank" rel="noopener noreferrer" class="underline text-amber-300">GitHub ↗</a>) — 8-lab Python/PyQt offensive &amp; purple-team cyber range enforcing RFC1918 <code class="text-emerald-300">ScopeGuard</code> boundaries and SHA-256 hash-chained audit logging.</div>`;
+          break;
+        case 'compass':
+          res = `<div class="text-slate-200"><strong class="text-emerald-300">Data Privacy Compass (PrivacyCompass Studio v2.0)</strong> — Zero-dependency Python Windows (.exe) suite for EU GDPR, Saudi PDPL (SDAIA), AI/LLM cross-border inference assessments, and 72-hour breach triage.</div>`;
+          break;
+        case 'certs':
+          res = `<div class="text-slate-200">• <strong class="text-amber-300">Earned:</strong> ISC2-CC, TryHackMe Jr Penetration Tester, Google Cybersecurity, AWS Cloud Security, IBM Cybersecurity Analyst, Microsoft Cybersecurity, One-Audit Bootcamp.<br/>• <strong class="text-rose-300">2026–2027 Roadmap:</strong> EC-Council CEH, TryHackMe PT1, IAPP CIPP/E, Cisco CCNA (200-301).</div>`;
+          break;
+        case 'volunteer':
+          res = `<div class="text-slate-200">• <strong class="text-amber-300">Rosary's Youth Conference (2026):</strong> Volunteered to deliver 3 workshops on cybersecurity &amp; digital well-being; honored personally by the Principal with a Certificate of Appreciation and a custom gift pen engraved with his initials (<code class="text-amber-300">R.A.</code>).<br/>• <strong class="text-sky-300">MUN (2016–2020)</strong> &amp; <strong class="text-emerald-300">JREDS (~30% plastic waste reduction)</strong>.</div>`;
+          break;
+        case 'contact':
+          res = `<div class="text-slate-200">• Email: <a href="mailto:ramzi.azar3@gmail.com" class="underline text-amber-300">ramzi.azar3@gmail.com</a><br/>• Phone: <span class="text-emerald-300">+962 79 588 4148</span><br/>• Base: Amman, Jordan (<strong>Open to Relocation</strong>)</div>`;
+          break;
+        default:
+          res = `<div class="text-rose-400">Command not found: "${raw}". Type <span class="text-amber-300">help</span> for available commands.</div>`;
+      }
+
+      const row = document.createElement('div');
+      row.className = 'space-y-1 border-l-2 border-white/15 pl-3';
+      row.innerHTML = `<div class="text-slate-400"><span class="text-emerald-400">ramzi@portfolio:~$</span> ${raw}</div>${res}`;
+      out.appendChild(row);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    /* ---------------------------------------------------------------------
+     * BOOT INITIALIZATION
+     * --------------------------------------------------------------------- */
+    window.onload = function () {
+      renderSpecterList();
+      renderSpecterStage();
+      appendAuditBlock('GENESIS_BOOT', '10.0.0.0/8 · 192.168.0.0/16', 'SCOPEGUARD_ARMED');
+
+      updateCtfInspector();
+      evaluatePrivacyCompassWizard();
+      renderCompassRadar();
+      evaluatePrivacyCompassBreach();
+      renderDeckCard();
+
+      renderMyMoonMonitors();
+      renderStarForgerQR();
+      filterCerts('all');
+      loadInquiryTemplate(false);
+    };
+  </script>
+</body>
+</html>
